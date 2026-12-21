@@ -1,79 +1,113 @@
-const db = globalThis.__B44_DB__ || { auth:{ isAuthenticated: async()=>false, me: async()=>null }, entities:new Proxy({}, { get:()=>({ filter:async()=>[], get:async()=>null, create:async()=>({}), update:async()=>({}), delete:async()=>({}) }) }), integrations:{ Core:{ UploadFile:async()=>({ file_url:'' }) } } };
+# QuantumLead AI
 
-# Base44 Project
+QuantumLead AI is an operations dashboard for managing client relationships, sales opportunities, engagements, payments, and delivery workflows.
 
-Use this repository to run and edit the app locally, then publish changes back through db.
+The app combines a React frontend with Base44 application services and includes Stripe-backed payment diagnostics and reconciliation tools.
 
-Any change pushed to the repo will also be reflected in the Base44 Builder.
+## Features
 
-## Prerequisites
+- Manage clients and their account details
+- Track opportunities and engagements
+- Record and review revenue and payment activity
+- Reconcile legacy payments and diagnose Stripe payment issues
+- Manage proposal acceptance and customer checkout workflows
+- Monitor live Stripe account and payment health
+- Use a built-in operations concierge for approved business workflows
 
-1. Clone the repository using the project's Git URL.
-2. Navigate to the project directory.
-3. Install dependencies: `npm install`.
-4. Install the Base44 CLI: `npm install -g base44@latest`.
+## Tech Stack
 
-See the [Base44 CLI docs](https://docs.db.com/developers/references/cli/get-started/overview) if you want to run Base44 commands directly.
+- React 18
+- Vite
+- Base44 SDK and services
+- React Router
+- TanStack Query
+- Tailwind CSS
+- Radix UI
+- Stripe
+- TypeScript and JavaScript
 
-## Run Locally
+## Getting Started
 
-Run the full local development environment from the project root:
+### Prerequisites
+
+- Node.js 18 or newer
+- npm
+- A configured Base44 app
+- Access to the project Base44 services
+
+### Installation
 
 ```bash
-base44 dev
+git clone https://github.com/d85rcrcy27-creator/quantum-lead-ai.git
+cd quantum-lead-ai
+npm install
 ```
 
-`base44 dev` starts the local Base44 development backend and, when this app is configured for it, also starts the frontend dev server for you. Use the frontend URL printed by the command.
-
-For example, when the Base44 project config includes a `serveCommand`, `base44 dev` can launch the frontend too:
-
-```json5
-{
-  "site": {
-    "serveCommand": "npm run dev"
-  }
-}
-```
-
-In a Base44 project this lives in `base44/config.jsonc`.
-
-## Run Only The Frontend
-
-If you only want to work on the frontend against the hosted Base44 backend, run:
+### Run the app
 
 ```bash
 npm run dev
 ```
 
-Open the local URL printed by Vite.
+Open the local URL shown by Vite.
 
-## Use The Hosted Backend
+To run the complete Base44 development environment, including the app backend:
 
-For frontend-only development, create or update `.env.local` in the project root:
+```bash
+base44 dev
+```
+
+Install the Base44 CLI globally if it is not already available:
+
+```bash
+npm install -g base44@latest
+```
+
+## Environment Configuration
+
+Frontend-only development may use a local `.env.local` file:
 
 ```bash
 VITE_BASE44_APP_ID=your_app_id
 VITE_BASE44_APP_BASE_URL=https://your-app.db.app
 ```
 
-`VITE_BASE44_APP_ID` identifies the Base44 app.
+Never commit `.env.local` or secrets to the repository.
 
-`VITE_BASE44_APP_BASE_URL` tells the Base44 Vite plugin where to send local `/api` requests. Point it at your deployed Base44 app URL when you want the local frontend to use the hosted backend.
+The Base44 backend requires Stripe integration values to be configured in the Base44 secret store, including:
 
-When you use `base44 dev`, the command injects the local Base44 values for you, so `.env.local` is mainly needed for frontend-only workflows.
+- `STRIPE_SECRET_KEY`
+- `STRIPE_LIVE_ACCOUNT_ID`
+- `BASE44_APP_ID`
 
-## Publish Your Changes
-
-After pushing your changes to git, open the Base44 dashboard and publish the app:
+## Available Scripts
 
 ```bash
-base44 dashboard open
+npm run dev        # Start the Vite development server
+npm run build      # Build the application for production
+npm run preview    # Preview the production build locally
+npm run lint       # Run ESLint
+npm run lint:fix   # Fix ESLint issues where possible
+npm run typecheck  # Run JavaScript/TypeScript checks
 ```
 
-## Docs & Support
+## Project Structure
 
-Documentation: [https://docs.db.com/Integrations/Using-GitHub](https://docs.db.com/Integrations/Using-GitHub)
+```text
+.
+├── AgencyLayout.jsx          # Main authenticated application layout
+├── *Payment*.jsx             # Checkout, payment, and revenue UI components
+├── *.jsonc                   # Base44 entities and concierge configuration
+├── base44Client.js           # Base44 frontend client
+├── entry.ts                  # Backend checkout workflow
+├── paymentGate.ts            # Payment authorization and verification
+├── stripeCustomer.ts         # Stripe customer lookup and creation
+├── stripeWallet.ts           # Stripe account diagnostics
+└── vite.config.js            # Vite and Base44 configuration
+```
 
-Base44 CLI command reference: [https://docs.db.com/developers/references/cli/commands/introduction](https://docs.db.com/developers/references/cli/commands/introduction)
+## Security
 
-Support: [https://app.db.com/support](https://app.db.com/support)
+Live Stripe operations require an explicitly configured live account and proposal acceptance. The app is designed to avoid using the app owner as the customer payer and does not treat Checkout URLs or session creation as proof of settlement.
+
+Only Stripe-confirmed live settlement should be used to mark payments as paid or release work.
