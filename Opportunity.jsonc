@@ -1,0 +1,147 @@
+{
+  "name": "Opportunity",
+  "type": "object",
+  "properties": {
+    "business_name": {
+      "type": "string",
+      "title": "Business Name"
+    },
+    "industry": {
+      "type": "string",
+      "title": "Industry"
+    },
+    "location": {
+      "type": "string",
+      "title": "Location"
+    },
+    "tech_maturity_score": {
+      "type": "number",
+      "title": "Tech Maturity Score",
+      "description": "0-100 quantified by bots from public data"
+    },
+    "recommended_service": {
+      "type": "string",
+      "title": "Recommended Service"
+    },
+    "task_type": {
+      "type": "string",
+      "title": "Task Type",
+      "description": "Category of bot-executable task",
+      "enum": [
+        "website_audit",
+        "seo_analysis",
+        "content_generation",
+        "competitor_analysis",
+        "listing_optimization"
+      ]
+    },
+    "estimated_value": {
+      "type": "number",
+      "title": "Estimated Value"
+    },
+    "data_source": {
+      "type": "string",
+      "title": "Data Source",
+      "description": "Public API / feed the prospect was found via"
+    },
+    "source_url": {
+      "type": "string",
+      "title": "Source URL",
+      "description": "Public evidence URL used to verify the business opportunity."
+    },
+    "analysis_notes": {
+      "type": "string",
+      "title": "Analysis Notes"
+    },
+    "execution_started_at": {
+      "type": "string",
+      "title": "Execution Started At",
+      "format": "date-time"
+    },
+    "execution_attempts": {
+      "type": "number",
+      "title": "Execution Attempts",
+      "default": 0
+    },
+    "last_execution_error": {
+      "type": "string",
+      "title": "Last Execution Error"
+    },
+    "execution_status": {
+      "type": "string",
+      "title": "Execution Status",
+      "enum": [
+        "pending",
+        "awaiting_payment",
+        "executing",
+        "completed",
+        "failed"
+      ],
+      "default": "pending"
+    },
+    "engagement_id": {
+      "type": "string",
+      "title": "Engagement ID",
+      "description": "Engagement created when the deposit was requested"
+    },
+    "deliverables": {
+      "type": "string",
+      "title": "Deliverables",
+      "description": "Bot-generated output from task execution"
+    },
+    "quality_status": {
+      "type": "string",
+      "title": "Quality Status",
+      "enum": [
+        "pending",
+        "passed",
+        "failed"
+      ],
+      "default": "pending"
+    },
+    "quality_notes": {
+      "type": "string",
+      "title": "Quality Notes"
+    },
+    "status": {
+      "type": "string",
+      "title": "Status",
+      "enum": [
+        "pending",
+        "approved",
+        "rejected",
+        "executing",
+        "completed"
+      ],
+      "default": "pending"
+    }
+  },
+  "required": [
+    "business_name",
+    "industry",
+    "recommended_service"
+  ],
+  "rls": {
+    "create": {
+      "created_by_id": "__server_only__"
+    },
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "created_by_id": "__server_only__"
+    },
+    "delete": {
+      "created_by_id": "__server_only__"
+    }
+  }
+}

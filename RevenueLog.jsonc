@@ -1,0 +1,155 @@
+{
+  "name": "RevenueLog",
+  "type": "object",
+  "properties": {
+    "engagement_id": {
+      "type": "string",
+      "title": "Engagement ID"
+    },
+    "client_name": {
+      "type": "string",
+      "title": "Client Name"
+    },
+    "amount": {
+      "type": "number",
+      "title": "Amount"
+    },
+    "payment_type": {
+      "type": "string",
+      "title": "Payment Type",
+      "enum": [
+        "down_payment",
+        "final_payment"
+      ]
+    },
+    "payment_source": {
+      "type": "string",
+      "title": "Payment Source",
+      "description": "Server-written settlement record. Only live Stripe payments are currently verified for job release; Strike and other sources remain historical until their provider verification adapters are deployed.",
+      "enum": [
+        "Stripe",
+        "Strike",
+        "Crypto (on-chain)",
+        "Bank transfer",
+        "Cash",
+        "Other"
+      ],
+      "enumColors": [
+        "blue",
+        "purple",
+        "gray",
+        "gray",
+        "gray",
+        "gray"
+      ]
+    },
+    "stripe_payment_intent_id": {
+      "type": "string",
+      "title": "Stripe Payment Intent ID"
+    },
+    "stripe_invoice_id": {
+      "type": "string",
+      "title": "Stripe Invoice ID"
+    },
+    "stripe_reference": {
+      "type": "string",
+      "title": "Stripe Reference",
+      "description": "Off-chain reference such as the checkout session ID"
+    },
+    "payer_email": {
+      "type": "string",
+      "title": "Verified Payer Email",
+      "description": "Email returned by the payment provider; must match the engagement's saved customer email before payment is accepted for execution."
+    },
+    "strike_invoice_id": {
+      "type": "string",
+      "title": "Strike Invoice ID"
+    },
+    "lightning_payment_hash": {
+      "type": "string",
+      "title": "Lightning Payment Hash",
+      "description": "64 hex characters"
+    },
+    "lightning_preimage": {
+      "type": "string",
+      "title": "Lightning Preimage",
+      "description": "Optional, 64 hex characters"
+    },
+    "source_validated": {
+      "type": "boolean",
+      "title": "Source Validated",
+      "default": false
+    },
+    "source_validated_at": {
+      "type": "string",
+      "title": "Source Validated At",
+      "format": "date-time"
+    },
+    "transaction_hash": {
+      "type": "string",
+      "title": "Transaction Hash",
+      "description": "On-chain settlement hash for Strike payments"
+    },
+    "blockchain_network": {
+      "type": "string",
+      "title": "Blockchain Network",
+      "enum": [
+        "Ethereum",
+        "Base",
+        "Polygon",
+        "Solana",
+        "Bitcoin",
+        "Other",
+        "N/A"
+      ],
+      "enumColors": [
+        "blue",
+        "purple",
+        "pink",
+        "green",
+        "yellow",
+        "gray",
+        "gray"
+      ]
+    },
+    "block_explorer_url": {
+      "type": "string",
+      "title": "Block Explorer URL",
+      "description": "Derived automatically from the network and transaction hash"
+    },
+    "tx_verified_at": {
+      "type": "string",
+      "title": "Transaction Verified At",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "client_name",
+    "amount",
+    "payment_type",
+    "payment_source"
+  ],
+  "rls": {
+    "create": {
+      "created_by_id": "__server_only__"
+    },
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "created_by_id": "__server_only__"
+    },
+    "delete": {
+      "created_by_id": "__server_only__"
+    }
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "name": "FundMovement",
+  "type": "object",
+  "properties": {
+    "direction": {
+      "type": "string",
+      "title": "Direction",
+      "description": "in = money arriving in the wallet, out = money leaving the wallet",
+      "enum": [
+        "in",
+        "out"
+      ],
+      "enumColors": [
+        "green",
+        "yellow"
+      ]
+    },
+    "provider": {
+      "type": "string",
+      "title": "Provider",
+      "enum": [
+        "Stripe",
+        "Strike"
+      ],
+      "enumColors": [
+        "blue",
+        "purple"
+      ]
+    },
+    "amount": {
+      "type": "number",
+      "title": "Gross Amount"
+    },
+    "fee": {
+      "type": "number",
+      "title": "Processing Fee"
+    },
+    "net": {
+      "type": "number",
+      "title": "Net Amount"
+    },
+    "currency": {
+      "type": "string",
+      "title": "Currency"
+    },
+    "from_label": {
+      "type": "string",
+      "title": "Money From"
+    },
+    "to_label": {
+      "type": "string",
+      "title": "Money To"
+    },
+    "status": {
+      "type": "string",
+      "title": "Status",
+      "description": "Provider status such as available, pending, paid, in_transit"
+    },
+    "reference": {
+      "type": "string",
+      "title": "Provider Reference"
+    },
+    "external_id": {
+      "type": "string",
+      "title": "External ID",
+      "description": "Provider object ID used to keep the ledger idempotent"
+    },
+    "client_name": {
+      "type": "string",
+      "title": "Client Name"
+    },
+    "engagement_id": {
+      "type": "string",
+      "title": "Engagement ID"
+    },
+    "occurred_at": {
+      "type": "string",
+      "title": "Occurred At",
+      "format": "date-time"
+    },
+    "available_on": {
+      "type": "string",
+      "title": "Available / Arrival",
+      "format": "date-time"
+    },
+    "note": {
+      "type": "string",
+      "title": "Note"
+    }
+  },
+  "required": [
+    "direction",
+    "provider",
+    "amount"
+  ],
+  "rls": {
+    "create": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

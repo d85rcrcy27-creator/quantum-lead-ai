@@ -1,0 +1,275 @@
+{
+  "name": "Engagement",
+  "type": "object",
+  "properties": {
+    "client_id": {
+      "type": "string",
+      "title": "Client ID"
+    },
+    "opportunity_id": {
+      "type": "string",
+      "title": "Opportunity ID",
+      "description": "The bot-scouted opportunity this engagement was created from"
+    },
+    "client_name": {
+      "type": "string",
+      "title": "Client Name"
+    },
+    "service_type": {
+      "type": "string",
+      "title": "Service Type"
+    },
+    "scope": {
+      "type": "string",
+      "title": "Scope of Work"
+    },
+    "total_value": {
+      "type": "number",
+      "title": "Total Value"
+    },
+    "down_payment": {
+      "type": "number",
+      "title": "Down Payment"
+    },
+    "final_payment": {
+      "type": "number",
+      "title": "Final Payment"
+    },
+    "down_payment_status": {
+      "type": "string",
+      "title": "Down Payment Status",
+      "enum": [
+        "unpaid",
+        "paid"
+      ],
+      "default": "unpaid"
+    },
+    "down_payment_verified": {
+      "type": "boolean",
+      "title": "Down Payment Provider Verified",
+      "default": false,
+      "description": "True only after server-side payment provider verification and customer payer identity match."
+    },
+    "final_payment_status": {
+      "type": "string",
+      "title": "Final Payment Status",
+      "enum": [
+        "unpaid",
+        "paid"
+      ],
+      "default": "unpaid"
+    },
+    "final_payment_verified": {
+      "type": "boolean",
+      "title": "Final Payment Provider Verified",
+      "default": false,
+      "description": "True only after server-side payment provider verification and customer payer identity match."
+    },
+    "down_payment_source": {
+      "type": "string",
+      "title": "Down Payment Source",
+      "enum": [
+        "Stripe",
+        "Strike",
+        "Crypto (on-chain)",
+        "Bank transfer",
+        "Cash",
+        "Other"
+      ],
+      "enumColors": [
+        "blue",
+        "purple",
+        "gray",
+        "gray",
+        "gray",
+        "gray"
+      ]
+    },
+    "down_payment_reference": {
+      "type": "string",
+      "title": "Down Payment Provider Reference",
+      "description": "Stripe payment intent / invoice ID, or Strike invoice ID / Lightning hash"
+    },
+    "down_payment_tx_hash": {
+      "type": "string",
+      "title": "Down Payment Transaction Hash"
+    },
+    "down_payment_network": {
+      "type": "string",
+      "title": "Down Payment Network",
+      "enum": [
+        "Ethereum",
+        "Base",
+        "Polygon",
+        "Solana",
+        "Bitcoin",
+        "Other",
+        "N/A"
+      ],
+      "enumColors": [
+        "blue",
+        "purple",
+        "pink",
+        "green",
+        "yellow",
+        "gray",
+        "gray"
+      ]
+    },
+    "final_payment_source": {
+      "type": "string",
+      "title": "Final Payment Source",
+      "enum": [
+        "Stripe",
+        "Strike",
+        "Crypto (on-chain)",
+        "Bank transfer",
+        "Cash",
+        "Other"
+      ],
+      "enumColors": [
+        "blue",
+        "purple",
+        "gray",
+        "gray",
+        "gray",
+        "gray"
+      ]
+    },
+    "final_payment_reference": {
+      "type": "string",
+      "title": "Final Payment Provider Reference",
+      "description": "Stripe payment intent / invoice ID, or Strike invoice ID / Lightning hash"
+    },
+    "final_payment_tx_hash": {
+      "type": "string",
+      "title": "Final Payment Transaction Hash"
+    },
+    "final_payment_network": {
+      "type": "string",
+      "title": "Final Payment Network",
+      "enum": [
+        "Ethereum",
+        "Base",
+        "Polygon",
+        "Solana",
+        "Bitcoin",
+        "Other",
+        "N/A"
+      ],
+      "enumColors": [
+        "blue",
+        "purple",
+        "pink",
+        "green",
+        "yellow",
+        "gray",
+        "gray"
+      ]
+    },
+    "terms_accepted": {
+      "type": "boolean",
+      "title": "Terms Accepted",
+      "default": false
+    },
+    "status": {
+      "type": "string",
+      "title": "Status",
+      "enum": [
+        "quoted",
+        "down_payment_received",
+        "in_progress",
+        "completed",
+        "paid_in_full"
+      ],
+      "default": "quoted"
+    },
+    "stripe_invoice_id": {
+      "type": "string",
+      "title": "Stripe Checkout Session / Invoice ID"
+    },
+    "stripe_invoice_url": {
+      "type": "string",
+      "title": "Customer Stripe Checkout URL"
+    },
+    "stripe_customer_id": {
+      "type": "string",
+      "title": "Stripe Customer ID"
+    },
+    "proposal_accepted": {
+      "type": "boolean",
+      "title": "Customer Accepted Proposal",
+      "default": false
+    },
+    "proposal_accepted_at": {
+      "type": "string",
+      "title": "Proposal Accepted At",
+      "format": "date-time"
+    },
+    "proposal_acceptance_token_hash": {
+      "type": "string",
+      "title": "Proposal Acceptance Token Hash"
+    },
+    "proposal_acceptance_expires_at": {
+      "type": "string",
+      "title": "Proposal Acceptance Expires At",
+      "format": "date-time"
+    },
+    "proposal_acceptance_source": {
+      "type": "string",
+      "title": "Proposal Acceptance Source"
+    },
+    "proposal_sent_at": {
+      "type": "string",
+      "title": "Proposal Sent At",
+      "format": "date-time"
+    },
+    "final_payment_checkout_session_id": {
+      "type": "string",
+      "title": "Final Payment Checkout Session ID",
+      "description": "Stripe checkout session for the remaining balance; retained separately from the settled payment reference."
+    },
+    "final_payment_checkout_url": {
+      "type": "string",
+      "title": "Final Payment Checkout URL"
+    },
+    "final_payment_requested_at": {
+      "type": "string",
+      "title": "Final Payment Requested At",
+      "format": "date-time"
+    },
+    "deliverable_released_at": {
+      "type": "string",
+      "title": "Deliverable Released At",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "client_name",
+    "service_type",
+    "total_value"
+  ],
+  "rls": {
+    "create": {
+      "created_by_id": "__server_only__"
+    },
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "created_by_id": "__server_only__"
+    },
+    "delete": {
+      "created_by_id": "__server_only__"
+    }
+  }
+}
