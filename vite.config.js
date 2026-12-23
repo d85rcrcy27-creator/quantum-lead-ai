@@ -1,6 +1,5 @@
-
 import react from '@vitejs/plugin-react'
-import { fileURLToPath } from 'node:url'
+import base44 from '@base44/vite-plugin'
 import { defineConfig } from 'vite'
 
 const projectRoot = fileURLToPath(new URL('.', import.meta.url))
@@ -24,3 +23,14 @@ export default defineConfig({
   },
   plugins: [react()]
 });
+  plugins: [
+    base44({
+      legacySDKImports:
+        process.env.BASE44_LEGACY_SDK_IMPORTS === 'true',
+      hmrNotifier: true,
+      navigationNotifier: true,
+      visualEditAgent: true,
+    }),
+    react(),
+  ],
+})
