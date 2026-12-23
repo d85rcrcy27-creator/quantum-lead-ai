@@ -19,5 +19,8 @@ export default defineConfig({
       },
     ],
   },
+  server: {
+    allowedHosts: ['sb-7iw7f4huj1fp.vercel.run'],
+  },
   plugins: [react()]
 });
