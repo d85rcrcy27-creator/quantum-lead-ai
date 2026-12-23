@@ -1,11 +1,11 @@
-import { Toaster } from "@/components/ui/toaster"
+import { Toaster } from "./sonner"
 import { QueryClientProvider } from '@tanstack/react-query'
 import { queryClientInstance } from '@/lib/query-client'
 import { BrowserRouter as Router, Route, Routes, Navigate } from 'react-router-dom';
-import PageNotFound from './lib/PageNotFound';
+import PageNotFound from '@/PageNotFound';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
-import ScrollToTop from './components/ScrollToTop';
+import ScrollToTop from '@/ScrollToTop';
 import ProtectedRoute from '@/components/ProtectedRoute';
 import { useEffect } from 'react';
 // Add page imports here
@@ -14,14 +14,14 @@ import Register from '@/pages/Register';
 import ForgotPassword from '@/pages/ForgotPassword';
 import ResetPassword from '@/pages/ResetPassword';
 import AgencyLayout from '@/components/AgencyLayout';
-import Dashboard from './pages/Dashboard';
-import Engagements from './pages/Engagements';
-import Vault from './pages/Vault';
-import Settings from './pages/Settings';
-import SecuritySettings from './pages/SecuritySettings';
-import PaymentSuccess from './pages/PaymentSuccess';
-import PaymentCancelled from './pages/PaymentCancelled';
-import ProposalAccept from './pages/ProposalAccept';
+import Dashboard from '@/Dashboard';
+import Engagements from '@/Engagements';
+import Vault from '@/Vault';
+import Settings from '@/Settings';
+import SecuritySettings from '@/SecuritySettings';
+import PaymentSuccess from '@/PaymentSuccess';
+import PaymentCancelled from '@/PaymentCancelled';
+import ProposalAccept from '@/ProposalAccept';
 import Concierge from '@/pages/Concierge';
 
 function useDarkModeSync() {
