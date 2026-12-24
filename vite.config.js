@@ -1,6 +1,7 @@
 import react from '@vitejs/plugin-react'
 import base44 from '@base44/vite-plugin'
 import { defineConfig } from 'vite'
+import { fileURLToPath } from 'node:url'
 
 const projectRoot = fileURLToPath(new URL('.', import.meta.url))
 
@@ -21,8 +22,6 @@ export default defineConfig({
   server: {
     allowedHosts: ['sb-7iw7f4huj1fp.vercel.run'],
   },
-  plugins: [react()]
-});
   plugins: [
     base44({
       legacySDKImports:
@@ -33,4 +32,6 @@ export default defineConfig({
     }),
     react(),
   ],
-)
+})
+
+
