@@ -1,28 +1,28 @@
-import { Toaster } from "./sonner"
+import { Toaster } from '../sonner.jsx'
 import { QueryClientProvider } from '@tanstack/react-query'
-import { queryClientInstance } from '@/lib/query-client'
+import { queryClientInstance } from '../query-client.js'
 import { BrowserRouter as Router, Route, Routes, Navigate } from 'react-router-dom';
-import PageNotFound from '@/PageNotFound';
-import { AuthProvider, useAuth } from '@/lib/AuthContext';
-import UserNotRegisteredError from '@/components/UserNotRegisteredError';
-import ScrollToTop from '@/ScrollToTop';
-import ProtectedRoute from '@/components/ProtectedRoute';
+import PageNotFound from '../PageNotFound.jsx';
+import { AuthProvider, useAuth } from '../AuthContext.jsx';
+import UserNotRegisteredError from '../UserNotRegisteredError.jsx';
+import ScrollToTop from '../ScrollToTop.jsx';
+import ProtectedRoute from '../ProtectedRoute.jsx';
 import { useEffect } from 'react';
 // Add page imports here
-import Login from '@/pages/Login';
-import Register from '@/pages/Register';
-import ForgotPassword from '@/pages/ForgotPassword';
-import ResetPassword from '@/pages/ResetPassword';
-import AgencyLayout from '@/components/AgencyLayout';
-import Dashboard from '@/Dashboard';
-import Engagements from '@/Engagements';
-import Vault from '@/Vault';
-import Settings from '@/Settings';
-import SecuritySettings from '@/SecuritySettings';
-import PaymentSuccess from '@/PaymentSuccess';
-import PaymentCancelled from '@/PaymentCancelled';
-import ProposalAccept from '@/ProposalAccept';
-import Concierge from '@/pages/Concierge';
+import Login from '../Login.jsx';
+import Register from '../Register.jsx';
+import ForgotPassword from '../ForgotPassword.jsx';
+import ResetPassword from '../ResetPassword.jsx';
+import AgencyLayout from '../AgencyLayout.jsx';
+import Dashboard from '../Dashboard.jsx';
+import Engagements from '../Engagements.jsx';
+import Vault from '../Vault.jsx';
+import Settings from '../Settings.jsx';
+import SecuritySettings from '../SecuritySettings.jsx';
+import PaymentSuccess from '../PaymentSuccess.jsx';
+import PaymentCancelled from '../PaymentCancelled.jsx';
+import ProposalAccept from '../ProposalAccept.jsx';
+import Concierge from '../Concierge.jsx';
 
 function useDarkModeSync() {
   useEffect(() => {

@@ -1,7 +1,7 @@
 import React from "react";
 import { NavLink } from "react-router-dom";
 import { LayoutDashboard, Briefcase, Vault as VaultIcon, Settings as SettingsIcon, Sparkles } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { cn } from "./utils";
 
 const TABS = [
   { to: "/", label: "Dashboard", icon: LayoutDashboard },

@@ -1,11 +1,11 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Button } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
+import { Button } from "./button";
+import { Label } from "./label";
 import { Loader2 } from "lucide-react";
 import {
   CodeField, CopyKeyButton, INVALID_PHONE, MfaNotice, PhoneField, ResendLine,
   defaultDialCode, isPlausiblePhone, isTouchDevice, useCooldown,
-} from "@/components/MfaParts";
+} from "./MfaParts";
 
 const SMS_RESEND_SECONDS = 30;
 const FULL_CODE = "Enter the full 6-digit code";

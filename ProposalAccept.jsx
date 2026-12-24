@@ -3,9 +3,9 @@ const db = globalThis.__B44_DB__ || { auth:{ isAuthenticated: async()=>false, me
 import React, { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 
-import { Card } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
+import { Card } from "./card";
+import { Button } from "./button";
+import { Badge } from "./badge";
 import { Loader2, ShieldCheck, AlertTriangle, FileText } from "lucide-react";
 
 export default function ProposalAccept() {

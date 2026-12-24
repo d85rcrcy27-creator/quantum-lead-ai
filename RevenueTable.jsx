@@ -1,11 +1,11 @@
 import React from "react";
-import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { cn } from "@/lib/utils";
+import { Card } from "./card";
+import { Badge } from "./badge";
+import { cn } from "./utils";
 import PaymentSourceBadge from "./PaymentSourceBadge";
 import PaymentReferenceCell from "./PaymentReferenceCell";
 import PaymentValidationBadge from "./PaymentValidationBadge";
-import { revenueValidation } from "@/lib/paymentSource";
+import { revenueValidation } from "./paymentSource";
 
 export default function RevenueTable({ revenue, onSelect }) {
   return (

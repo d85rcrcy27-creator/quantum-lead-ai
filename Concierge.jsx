@@ -4,11 +4,11 @@ const db = globalThis.__B44_DB__ || { auth:{ isAuthenticated: async()=>false, me
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
 
-import { useAuth } from "@/lib/AuthContext";
-import { Card } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Textarea } from "@/components/ui/textarea";
-import { Badge } from "@/components/ui/badge";
+import { useAuth } from "./AuthContext";
+import { Card } from "./card";
+import { Button } from "./button";
+import { Textarea } from "./textarea";
+import { Badge } from "./badge";
 import { Bot, Send, Sparkles, RefreshCw, Loader2, User, ShieldCheck } from "lucide-react";
 
 const AGENT_NAME = "quantumlead_concierge";

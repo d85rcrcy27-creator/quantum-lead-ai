@@ -1,6 +1,6 @@
 import React from "react";
-import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
+import { Card } from "./card";
+import { Badge } from "./badge";
 import { Shield, KeyRound, Bell, Lock, AlertTriangle } from "lucide-react";
 
 function StatusRow({ label, status, good = false }) {

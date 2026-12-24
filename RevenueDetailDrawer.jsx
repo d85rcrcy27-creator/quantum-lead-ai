@@ -5,13 +5,13 @@ import {
   DrawerDescription,
   DrawerHeader,
   DrawerTitle,
-} from "@/components/ui/drawer";
+} from "./drawer";
 import PaymentSourceBadge from "./PaymentSourceBadge";
 import PaymentReferenceCell from "./PaymentReferenceCell";
 import PaymentValidationBadge from "./PaymentValidationBadge";
 import RevenuePaymentEditor from "./RevenuePaymentEditor";
-import { formatTimestamp } from "@/lib/paymentProof";
-import { revenueValidation } from "@/lib/paymentSource";
+import { formatTimestamp } from "./paymentProof";
+import { revenueValidation } from "./paymentSource";
 
 export default function RevenueDetailDrawer({ revenue, open, onOpenChange, onSaved }) {
   const state = revenue ? revenueValidation(revenue) : { validated: false, reason: null };

@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from "react";
-import { Button } from "@/components/ui/button";
+import { Button } from "./button";
 import { Loader2, Smartphone, MessageSquare } from "lucide-react";
-import MfaMethodSetup from "@/components/MfaMethodSetup";
-import { CodeField, MfaHeader, MfaNotice, ResendLine, useCooldown } from "@/components/MfaParts";
+import MfaMethodSetup from "./MfaMethodSetup";
+import { CodeField, MfaHeader, MfaNotice, ResendLine, useCooldown } from "./MfaParts";
 
 const METHODS = [
   { id: "totp", name: "Authenticator app", icon: Smartphone,

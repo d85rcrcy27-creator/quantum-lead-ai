@@ -2,11 +2,11 @@ const db = globalThis.__B44_DB__ || { auth:{ isAuthenticated: async()=>false, me
 
 import React, { useEffect, useState } from "react";
 
-import { Card } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
+import { Card } from "./card";
+import { Button } from "./button";
+import { Badge } from "./badge";
 import { AlertCircle, Loader2, RefreshCw, ShieldCheck } from "lucide-react";
-import { describeFunctionError } from "@/lib/functionError";
+import { describeFunctionError } from "./functionError";
 
 export default function StripeHealthPanel() {
   const [loading, setLoading] = useState(false);

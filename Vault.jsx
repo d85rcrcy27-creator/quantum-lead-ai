@@ -2,10 +2,10 @@ const db = globalThis.__B44_DB__ || { auth:{ isAuthenticated: async()=>false, me
 
 import React, { useState, useEffect, useCallback } from "react";
 
-import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { useToast } from "@/components/ui/use-toast";
+import { Card } from "./card";
+import { Badge } from "./badge";
+import { Button } from "./button";
+import { useToast } from "./use-toast";
 import {
   DollarSign,
   CheckCircle,
@@ -24,14 +24,14 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select";
-import RevenueTable from "@/components/payments/RevenueTable";
-import RevenueDetailDrawer from "@/components/payments/RevenueDetailDrawer";
-import ClientPaymentsPanel from "@/components/payments/ClientPaymentsPanel";
-import FundsLedger from "@/components/payments/FundsLedger";
-import StripeHealthPanel from "@/components/payments/StripeHealthPanel";
-import { describeFunctionError } from "@/lib/functionError";
-import { ACTIVE_PAYMENT_SOURCES, isActiveSource, isValidatedRevenue } from "@/lib/paymentSource";
+} from "./select";
+import RevenueTable from "./RevenueTable";
+import RevenueDetailDrawer from "./RevenueDetailDrawer";
+import ClientPaymentsPanel from "./ClientPaymentsPanel";
+import FundsLedger from "./FundsLedger";
+import StripeHealthPanel from "./StripeHealthPanel";
+import { describeFunctionError } from "./functionError";
+import { ACTIVE_PAYMENT_SOURCES, isActiveSource, isValidatedRevenue } from "./paymentSource";
 
 export default function Vault() {
   const { toast } = useToast();

@@ -2,13 +2,13 @@ const db = globalThis.__B44_DB__ || { auth:{ isAuthenticated: async()=>false, me
 
 import React, { useState, useEffect, useCallback } from "react";
 
-import { Card } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { useToast } from "@/components/ui/use-toast";
-import EngagementRow from "@/components/agency/EngagementRow";
-import EngagementCard from "@/components/agency/EngagementCard";
-import EngagementPaymentEditor from "@/components/payments/EngagementPaymentEditor";
+import { Card } from "./card";
+import { Button } from "./button";
+import { Badge } from "./badge";
+import { useToast } from "./use-toast";
+import EngagementRow from "./EngagementRow";
+import EngagementCard from "./EngagementCard";
+import EngagementPaymentEditor from "./EngagementPaymentEditor";
 import {
   Drawer,
   DrawerContent,
@@ -16,9 +16,9 @@ import {
   DrawerTitle,
   DrawerDescription,
   DrawerFooter,
-} from "@/components/ui/drawer";
+} from "./drawer";
 import { Loader2, Copy, Check, RefreshCw } from "lucide-react";
-import { describeFunctionError } from "@/lib/functionError";
+import { describeFunctionError } from "./functionError";
 
 export default function Engagements() {
   const { toast } = useToast();

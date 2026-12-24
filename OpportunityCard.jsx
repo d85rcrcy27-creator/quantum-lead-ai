@@ -1,7 +1,7 @@
 import React from "react";
-import { Card } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
+import { Card } from "./card";
+import { Button } from "./button";
+import { Badge } from "./badge";
 import { Check, X, MapPin, Building2, TrendingUp, Bot, FileText, Loader2, Receipt } from "lucide-react";
 
 const TASK_LABELS = {
