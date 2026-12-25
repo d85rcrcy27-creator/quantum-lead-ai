@@ -17,8 +17,13 @@ function flattenedAtAlias() {
     name: 'flattened-at-alias',
     enforce: 'pre',
     resolveId(source) {
-      if (!source.startsWith('@/')) return null
-      const parts = source.slice(2).split('/').filter(Boolean)
+      // The Base44 plugin rewrites "@/..." imports to "/src/..." before
+      // resolution, so handle both forms.
+      let rest = null
+      if (source.startsWith('@/')) rest = source.slice(2)
+      else if (source.startsWith('/src/')) rest = source.slice(5)
+      else return null
+      const parts = rest.split('/').filter(Boolean)
       const base = parts[parts.length - 1]
       const candidates = []
       if (base === 'AuthContext') {
