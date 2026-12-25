@@ -172,16 +172,17 @@ const EDGE_FUNCTIONS = {
   scoutOpportunities: "opportunity-intake",
   strikeLightningPay: "strike-lightning-pay",
   opportunityIntake: "opportunity-intake",
+  createCheckoutSession: { slug: "stripe-checkout", action: "create" },
+  verifyCheckoutSession: { slug: "stripe-checkout", action: "verify" },
+  stripeDiagnostics: { slug: "stripe-checkout", action: "diagnostics" },
+  createStrikeInvoice: { slug: "strike-invoice" },
 };
 
 // Backend functions not yet ported off Base44/Deno. Fail loudly instead
 // of faking success, so payment state is never silently wrong.
 const UNPORTED_FUNCTIONS = new Set([
-  "stripeDiagnostics",
   "syncStripeWallet",
-  "verifyCheckoutSession",
   "reconcileLegacyPayments",
-  "createCheckoutSession",
   "negotiateProposal",
   "proposalAccept",
   "rejectOpportunity",
@@ -265,7 +266,8 @@ export const db = {
   ),
   functions: {
     async invoke(name, payload = {}) {
-      const slug = EDGE_FUNCTIONS[name];
+      const target = EDGE_FUNCTIONS[name];
+      const slug = typeof target === "string" ? target : target?.slug;
       if (!slug) {
         const err = new Error(
           UNPORTED_FUNCTIONS.has(name)
@@ -275,7 +277,8 @@ export const db = {
         err.code = "FUNCTION_NOT_PORTED";
         throw err;
       }
-      const { data, error } = await supabase.functions.invoke(slug, { body: payload });
+      const body = target?.action ? { action: target.action, ...payload } : payload;
+      const { data, error } = await supabase.functions.invoke(slug, { body });
       if (error) throw error;
       return { data };
     },

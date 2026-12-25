@@ -134,6 +134,26 @@ export default function Engagements() {
     }
   };
 
+
+  const handleStrikeInvoice = async (engagement) => {
+    const leg = engagement.down_payment_verified !== true ? "down_payment" : "final_payment";
+    try {
+      const res = await db.functions.invoke("createStrikeInvoice", {
+        engagement_id: engagement.id,
+        payment_type: leg,
+      });
+      if (!res.data?.ln_invoice) throw new Error(res.data?.error || "No Lightning invoice returned");
+      await navigator.clipboard.writeText(res.data.ln_invoice).catch(() => {});
+      toast({
+        title: "Strike Lightning invoice copied",
+        description: `Send this BOLT11 invoice to the customer to pay the ${leg === "down_payment" ? "deposit" : "final payment"} ($${res.data.amount}). Funds land in your Strike account; the engagement settles when Strike confirms PAID.`,
+      });
+      await loadData();
+    } catch (e) {
+      toast({ title: "Strike invoice failed", description: describeFunctionError(e, "The Strike invoice could not be created."), variant: "destructive" });
+    }
+  };
+
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
@@ -258,6 +278,12 @@ export default function Engagements() {
                   <Button className="min-h-11" onClick={() => handleSharePayment(selected)}>
                     <Copy className="h-4 w-4 mr-2" />
                     {selected.stripe_invoice_url && selected.stripe_customer_id ? "Copy Customer Link" : "Create Customer Payment Request"}
+                  </Button>
+                )}
+                {(selected.down_payment_verified !== true || selected.final_payment_verified !== true) && (
+                  <Button className="min-h-11" variant="outline" onClick={() => handleStrikeInvoice(selected)}>
+                    <Copy className="h-4 w-4 mr-2" />
+                    Create Strike Lightning Invoice
                   </Button>
                 )}
                 {selected.stripe_invoice_url && selected.stripe_customer_id && (
