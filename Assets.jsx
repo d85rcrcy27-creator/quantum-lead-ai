@@ -70,7 +70,7 @@ export default function Assets() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold">Assets</h1>
-          <p className="text-sm text-muted-foreground">All King Alpha assets in one place. Names and links only — no secrets. Balances verified in Stripe/Strike, never assumed here.</p>
+          <p className="text-sm text-muted-foreground">Fleet operations command center: agents, assignments, bids, agreements, settlements, care, maintenance, infrastructure. No secrets; paid counts only when money lands.</p>
         </div>
         <Button variant="outline" onClick={load} disabled={loading}>
           {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <RefreshCw className="w-4 h-4" />} Refresh
@@ -97,7 +97,40 @@ export default function Assets() {
         {section("Clients (live)", <Users className="w-4 h-4" />,
           data.clients.slice(0, 15).map((c) => <li key={c.id}>{c.business_name || c.name || c.id} <Badge variant="secondary">{c.status || "lead"}</Badge></li>).concat(
             data.clients.length === 0 ? [<li key="none">No clients visible under your access.</li>] : []))}
-        {section("Agent roster (planned seats)", <Bot className="w-4 h-4" />, ROSTER.map((r) => <li key={r}>{r} <Badge variant="outline">disabled until settled demand</Badge></li>))}
+        {section("Fleet roster / seats", <Bot className="w-4 h-4" />, ROSTER.map((r) => <li key={r}>{r} <Badge variant="outline">planned · disabled until settled demand</Badge></li>))}
+      </div>
+
+      <div className="grid md:grid-cols-2 gap-4">
+        {section("Assignments", <Bot className="w-4 h-4" />, [
+          <li key="a1">Scout → live demand + agency overflow (n8n/Make/public boards)</li>,
+          <li key="a2">Qualifier → net-positive filter, premium pricing gate</li>,
+          <li key="a3">Proposal → bids/offers, agreement-first deposit</li>,
+          <li key="a4">Builder/QA → execute only after verified settlement</li>,
+          <li key="a5">Scheduler → bookings, reminders, waitlist, ledger</li>,
+          <li key="a6">Care → monitoring, fixes, monthly stack</li>,
+          <li key="a7">Maintenance → webhook probes, production, balances, stale proposals</li>,
+        ])}
+        {section("Agreements / settlements / care", <Wallet className="w-4 h-4" />, [
+          <li key="s1">Agreements: counted only in writing (reply agreed / signed scope)</li>,
+          <li key="s2">Settlements: Stripe 71Ji USD + Strike BTC, webhook/provider-verified only</li>,
+          <li key="s3">Care clients: $297/mo Core · $497/mo Plus · wholesale $150/mo</li>,
+          <li key="s4">Revenue logged (live): ${paid.toLocaleString()}</li>,
+          <li key="s5">Manager cut off top; agent/referral payout after settlement + acceptance</li>,
+        ])}
+        {section("Maintenance health", <Shield className="w-4 h-4" />, [
+          <li key="m1">Production: Vercel READY check each autopilot cycle</li>,
+          <li key="m2">Webhooks: unsigned probe must return 401, never 503</li>,
+          <li key="m3">Balances/fees: Stripe + Strike watch, Revenue Recognition check</li>,
+          <li key="m4">Pipeline: sync idempotent, stale proposals escalated &gt;7d</li>,
+          <li key="m5">Security: RLS all tables, nexuscore sealed, secrets in Supabase only</li>,
+        ])}
+        {section("Operations doctrine", <Users className="w-4 h-4" />, [
+          <li key="d1">One owner per lead — balance and tranquility among the bionics</li>,
+          <li key="d2">No spam, respect rate limits, one thoughtful contact per business</li>,
+          <li key="d3">Positive revenue only; no entry fees / commission-only</li>,
+          <li key="d4">Direct + agency only; least accounts, least attack surface</li>,
+          <li key="d5">Learn from every reply/rejection/settlement; scale what works</li>,
+        ])}
       </div>
 
       {section("Gates / blockers", <Shield className="w-4 h-4" />, GATES.map((g) => <li key={g}>{g}</li>))}
