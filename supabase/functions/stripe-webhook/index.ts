@@ -33,17 +33,22 @@ async function verifyStripeSignature(raw: string, header: string, secret: string
 // Settle a paid checkout session into engagements/payments/revenue_log.
 // Idempotent: payments has unique (provider, provider_payment_id) and
 // revenue_log has unique stripe_event_id / (source_app, external_id).
+async function auditFail(db: any, eng: any, reason: string, metadata: any) {
+  try { await db.from("audit_events").insert({ owner_id: eng?.created_by ?? null, event_type: "settlement_failed", source_app: "quantum-lead-ai", entity_type: "engagement", entity_id: eng?.id ?? metadata?.engagement_id ?? null, metadata: { reason, ...metadata } }); } catch (_) {}
+  console.error("settlement_failed", reason, metadata);
+}
 async function settleStripeSession(db: any, session: any, eventId: string) {
   const engagementId = session?.metadata?.engagement_id;
   const leg = session?.metadata?.leg as Leg;
-  if (!engagementId || !LEGS.includes(leg)) return { settled: false, reason: "missing_metadata" };
+  if (!engagementId || !LEGS.includes(leg)) { await auditFail(db,null,"missing_metadata",{session_id:session?.id??null,event_id:eventId}); return { settled: false, reason: "missing_metadata" }; }
   if (session.payment_status !== "paid") return { settled: false, reason: "not_paid" };
 
   const { data: eng, error } = await db.from("engagements").select("*").eq("id", engagementId).maybeSingle();
-  if (error || !eng) return { settled: false, reason: "engagement_not_found" };
+  if (error || !eng) { await auditFail(db,null,"engagement_not_found",{engagement_id:engagementId,leg,event_id:eventId}); return { settled: false, reason: "engagement_not_found" }; }
 
   const expectedCents = Math.round(Number(eng[leg]) * 100);
   if (!expectedCents || Number(session.amount_total) !== expectedCents || String(session.currency).toLowerCase() !== "usd") {
+    await auditFail(db,eng,"amount_mismatch",{leg,expected_cents:expectedCents,got_cents:session.amount_total,event_id:eventId});
     return { settled: false, reason: "amount_mismatch", expected_cents: expectedCents, got_cents: session.amount_total };
   }
 
@@ -70,9 +75,9 @@ async function settleStripeSession(db: any, session: any, eventId: string) {
 
   const { error: revErr } = await db.from("revenue_log").insert({
     engagement_id: engagementId, client_name: eng.client_name, amount, payment_type: leg,
-    stripe_reference: providerPaymentId, stripe_event_id: eventId,
+    stripe_reference: providerPaymentId, stripe_event_id: `stripe:${providerPaymentId}`,
     stripe_payment_intent_id: paymentIntent ?? null, paid_at: now, created_by: eng.created_by,
-    data_quality_status: "verified", source_app: "quantum-lead-ai", external_id: eventId,
+    data_quality_status: "verified", source_app: "quantum-lead-ai", external_id: `stripe:${providerPaymentId}`,
   });
   if (revErr && !String(revErr.message).includes("duplicate")) throw new Error(`revenue_log insert: ${revErr.message}`);
 

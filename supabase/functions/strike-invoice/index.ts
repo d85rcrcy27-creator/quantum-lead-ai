@@ -33,14 +33,22 @@ Deno.serve(async (req: Request) => {
     auth: { persistSession: false },
   });
   const token = (req.headers.get("Authorization") ?? "").replace(/^Bearer\s+/i, "");
-  const { data: userData, error: userErr } = await db.auth.getUser(token);
-  if (userErr || !userData.user) return json({ error: "unauthorized" }, 401);
-
   const { data: eng } = await db.from("engagements").select("*").eq("id", engagementId).maybeSingle();
   if (!eng) return json({ error: "engagement_not_found" }, 404);
-  if (eng.created_by !== userData.user.id) {
-    const { data: profile } = await db.from("profiles").select("role").eq("id", userData.user.id).maybeSingle();
-    if (profile?.role !== "admin") return json({ error: "forbidden" }, 403);
+  if (token === Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")) {
+    // Autopilot: ONLY post-acceptance, unverified leg, amount > 0 (re-checked).
+    if (!(eng.proposal_accepted === true && eng[`${leg}_verified`] !== true && Number(eng[leg]) > 0)) {
+      await db.from("audit_events").insert({ owner_id: eng.created_by, event_type: "payment_link_rejected_pre_acceptance", source_app: "quantum-lead-ai", entity_type: "engagement", entity_id: engagementId, metadata: { actor: "service_role_autopilot", leg, fn: "strike-invoice" } });
+      return json({ error: "payment_link_requires_acceptance" }, 403);
+    }
+    await db.from("audit_events").insert({ owner_id: eng.created_by, event_type: "payment_link_requested", source_app: "quantum-lead-ai", entity_type: "engagement", entity_id: engagementId, metadata: { actor: "service_role_autopilot", leg, fn: "strike-invoice" } });
+  } else {
+    const { data: userData, error: userErr } = await db.auth.getUser(token);
+    if (userErr || !userData.user) return json({ error: "unauthorized" }, 401);
+    if (eng.created_by !== userData.user.id) {
+      const { data: profile } = await db.from("profiles").select("role").eq("id", userData.user.id).maybeSingle();
+      if (profile?.role !== "admin") return json({ error: "forbidden" }, 403);
+    }
   }
   if (eng[`${leg}_verified`] === true) return json({ error: "leg_already_paid" }, 409);
   const amount = Number(eng[leg]);
