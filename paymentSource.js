@@ -1,11 +1,11 @@
 export const STRIPE = "Stripe";
 export const STRIKE = "Strike";
 
-// Only Stripe has a live server-side verification and reconciliation adapter.
-// Strike remains visible as a legacy/reference-only source until its provider
-// API verification is implemented; it cannot release paid work.
-export const ACTIVE_PAYMENT_SOURCES = [STRIPE];
-export const LEGACY_PAYMENT_SOURCES = [STRIKE, "Crypto (on-chain)", "Bank transfer", "Cash", "Other"];
+// Stripe (Checkout + webhook) and Strike (Lightning invoice + invoice.updated
+// webhook, re-fetched from Strike before settling) both have live server-side
+// verification adapters in Supabase Edge Functions.
+export const ACTIVE_PAYMENT_SOURCES = [STRIPE, STRIKE];
+export const LEGACY_PAYMENT_SOURCES = ["Crypto (on-chain)", "Bank transfer", "Cash", "Other"];
 export const PAYMENT_SOURCE_OPTIONS = [...ACTIVE_PAYMENT_SOURCES, ...LEGACY_PAYMENT_SOURCES];
 
 export const REFERENCE_FIELDS = [
@@ -60,15 +60,21 @@ export function validateStrikeReference(invoiceId, lightningHash, preimage) {
 
 export function validateSourceReference({ source, stripePaymentIntentId, stripeInvoiceId, strikeInvoiceId, lightningPaymentHash, lightningPreimage }) {
   if (!isActiveSource(source)) {
-    return { valid: false, field: "payment_source", error: source === STRIKE ? "Strike is not connected to a server-side payment verification adapter yet." : "Select Stripe. Legacy payment sources cannot release work." };
+    return { valid: false, field: "payment_source", error: "Select Stripe or Strike. Legacy payment sources cannot release work." };
   }
+  if (source === STRIKE) return validateStrikeReference(strikeInvoiceId, lightningPaymentHash, lightningPreimage);
   return validateStripeReference(stripePaymentIntentId, stripeInvoiceId);
 }
 
 export function validateLegReference(source, reference) {
   const value = (reference || "").trim();
   if (!isActiveSource(source)) {
-    return { valid: false, error: source === STRIKE ? "Strike is not connected to a server-side payment verification adapter yet." : "Select Stripe." };
+    return { valid: false, error: "Select Stripe or Strike." };
+  }
+  if (source === STRIKE) {
+    return value.length >= 6 && value.length <= 200
+      ? { valid: true, error: null }
+      : { valid: false, error: "Add the Strike invoice ID (6-200 characters)." };
   }
   if (!value) return { valid: false, error: "Add the Stripe payment intent, invoice, or checkout session ID." };
   return STRIPE_ANY_RE.test(value)
@@ -86,7 +92,12 @@ export function primaryReference(record) {
 export function revenueValidation(record) {
   const source = record?.payment_source;
   if (!source) return { validated: false, reason: "Incomplete: missing source" };
-  if (!isActiveSource(source)) return { validated: false, reason: source === STRIKE ? "Strike provider verification is not configured." : `Incomplete: ${source} is a legacy source` };
+  if (!isActiveSource(source)) return { validated: false, reason: `Incomplete: ${source} is a legacy source` };
+  if (source === STRIKE) {
+    return record?.source_validated === true && (record?.strike_invoice_id || record?.lightning_payment_hash)
+      ? { validated: true, reason: null }
+      : { validated: false, reason: "Payment has not been verified by the Strike server webhook." };
+  }
   if (record?.source_validated !== true || !record?.stripe_reference) {
     return { validated: false, reason: "Payment has not been verified by the Stripe server webhook." };
   }

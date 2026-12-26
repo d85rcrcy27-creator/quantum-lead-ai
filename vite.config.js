@@ -1,5 +1,4 @@
 import react from '@vitejs/plugin-react'
-import base44 from '@base44/vite-plugin'
 import { defineConfig } from 'vite'
 import { existsSync } from 'node:fs'
 import path from 'node:path'
@@ -17,8 +16,7 @@ function flattenedAtAlias() {
     name: 'flattened-at-alias',
     enforce: 'pre',
     resolveId(source) {
-      // The Base44 plugin rewrites "@/..." imports to "/src/..." before
-      // resolution, so handle both forms.
+      // Handle both "@/..." and "/src/..." import forms.
       let rest = null
       if (source.startsWith('@/')) rest = source.slice(2)
       else if (source.startsWith('/src/')) rest = source.slice(5)
@@ -54,13 +52,6 @@ export default defineConfig({
   },
   plugins: [
     flattenedAtAlias(),
-    base44({
-      legacySDKImports:
-        process.env.BASE44_LEGACY_SDK_IMPORTS === 'true',
-      hmrNotifier: true,
-      navigationNotifier: true,
-      visualEditAgent: true,
-    }),
     react(),
   ],
 })
