@@ -1,7 +1,7 @@
 import React from "react";
-import { Button } from "./button";
+import { Button } from "@/components/ui/button";
 import { CreditCard, Zap } from "lucide-react";
-import { STRIPE, STRIKE, isLegacySource } from "./paymentSource";
+import { STRIPE, STRIKE, isLegacySource } from "@/lib/paymentSource";
 
 export default function PaymentSourceChoice({ label, value, onChange }) {
   return (

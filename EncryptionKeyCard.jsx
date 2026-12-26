@@ -1,7 +1,7 @@
 import React, { useState } from "react";
-import { Button } from "./button";
-import { Input } from "./input";
-import { Badge } from "./badge";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Badge } from "@/components/ui/badge";
 import { Eye, EyeOff, Copy, Check, Trash2, KeyRound } from "lucide-react";
 
 export default function EncryptionKeyCard({ keyData, index, onSave, onDelete }) {

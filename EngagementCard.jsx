@@ -1,8 +1,8 @@
 import React from "react";
-import { Card } from "./card";
-import { Badge } from "./badge";
+import { Card } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
 import { ChevronRight, Copy, ExternalLink } from "lucide-react";
-import { cn } from "./utils";
+import { cn } from "@/lib/utils";
 
 const STATUS_STYLES = {
   quoted: "bg-slate-100 text-slate-700",

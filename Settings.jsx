@@ -1,9 +1,9 @@
 import React, { useState } from "react";
-import { Card } from "./card";
-import { Button } from "./button";
-import { Badge } from "./badge";
-import { useToast } from "./use-toast";
-import { useAuth } from "./AuthContext";
+import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { useToast } from "@/components/ui/use-toast";
+import { useAuth } from "@/lib/AuthContext";
 import {
   AlertDialog,
   AlertDialogTrigger,
@@ -14,7 +14,7 @@ import {
   AlertDialogDescription,
   AlertDialogAction,
   AlertDialogCancel,
-} from "./alert-dialog";
+} from "@/components/ui/alert-dialog";
 import { User, Trash2, Moon, Shield, Lock } from "lucide-react";
 import { Link } from "react-router-dom";
 

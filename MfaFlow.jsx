@@ -1,9 +1,9 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { Button } from "./button";
+import { Button } from "@/components/ui/button";
 import { Loader2 } from "lucide-react";
-import MfaMethodSetup from "./MfaMethodSetup";
-import { CodeField, MfaHeader, MfaNotice, RememberDevice, ResendLine, useAppInfo, useCooldown } from "./MfaParts";
-import { finishSignIn, mfaSession } from "./authMfaFlow";
+import MfaMethodSetup from "@/components/MfaMethodSetup";
+import { CodeField, MfaHeader, MfaNotice, RememberDevice, ResendLine, useAppInfo, useCooldown } from "@/components/MfaParts";
+import { finishSignIn, mfaSession } from "@/lib/authMfaFlow";
 
 const SMS_RESEND_SECONDS = 60;
 

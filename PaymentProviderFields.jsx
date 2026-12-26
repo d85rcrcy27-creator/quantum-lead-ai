@@ -1,5 +1,5 @@
 import React from "react";
-import { STRIPE, STRIKE } from "./paymentSource";
+import { STRIPE, STRIKE } from "@/lib/paymentSource";
 import PaymentSourceChoice from "./PaymentSourceChoice";
 import StripeReferenceFields from "./StripeReferenceFields";
 import StrikeReferenceFields from "./StrikeReferenceFields";

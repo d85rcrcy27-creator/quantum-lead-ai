@@ -3,20 +3,20 @@ const db = globalThis.__B44_DB__ || { auth:{ isAuthenticated: async()=>false, me
 import React, { useState, useEffect, useCallback } from "react";
 import { Link } from "react-router-dom";
 
-import { Card } from "./card";
-import { Button } from "./button";
-import { Badge } from "./badge";
-import { useToast } from "./use-toast";
-import { queryClientInstance } from "./query-client";
-import StatCard from "./StatCard";
-import OpportunityCard from "./OpportunityCard";
-import EngagementCard from "./EngagementCard";
-import EngagementRow from "./EngagementRow";
-import PullToRefresh from "./PullToRefresh";
-import DeliverableDrawer from "./DeliverableDrawer";
-import { isValidatedRevenue } from "./paymentSource";
-import { describeFunctionError } from "./functionError";
-import StripeHealthPanel from "./StripeHealthPanel";
+import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { useToast } from "@/components/ui/use-toast";
+import { queryClientInstance } from "@/lib/query-client";
+import StatCard from "@/components/agency/StatCard";
+import OpportunityCard from "@/components/agency/OpportunityCard";
+import EngagementCard from "@/components/agency/EngagementCard";
+import EngagementRow from "@/components/agency/EngagementRow";
+import PullToRefresh from "@/components/agency/PullToRefresh";
+import DeliverableDrawer from "@/components/agency/DeliverableDrawer";
+import { isValidatedRevenue } from "@/lib/paymentSource";
+import { describeFunctionError } from "@/lib/functionError";
+import StripeHealthPanel from "@/components/payments/StripeHealthPanel";
 import { Bot, DollarSign, Users, Loader2, Search, ChevronRight, CheckCircle, Zap } from "lucide-react";
 
 export default function Dashboard() {

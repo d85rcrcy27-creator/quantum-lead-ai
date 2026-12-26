@@ -1,5 +1,5 @@
 import React from "react";
-import { Badge } from "./badge";
+import { Badge } from "@/components/ui/badge";
 import { CircleAlert, ShieldCheck } from "lucide-react";
 
 export default function PaymentValidationBadge({ validated, reason }) {

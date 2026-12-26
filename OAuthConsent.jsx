@@ -1,10 +1,10 @@
 const db = globalThis.__B44_DB__ || { auth:{ isAuthenticated: async()=>false, me: async()=>null }, entities:new Proxy({}, { get:()=>({ filter:async()=>[], get:async()=>null, create:async()=>({}), update:async()=>({}), delete:async()=>({}) }) }), integrations:{ Core:{ UploadFile:async()=>({ file_url:'' }) } } };
 
 import React, { useEffect, useState } from "react";
-import { appParams } from "./app-params";
-import { Button } from "./button";
+import { appParams } from "@/lib/app-params";
+import { Button } from "@/components/ui/button";
 import { ShieldCheck, Loader2 } from "lucide-react";
-import AuthLayout from "./AuthLayout";
+import AuthLayout from "@/components/AuthLayout";
 
 // App-side OAuth consent page for the app's MCP server. The platform redirects
 // AI clients here (see base44/mcp/config.json `consent_path`) with an opaque

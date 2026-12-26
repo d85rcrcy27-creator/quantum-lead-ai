@@ -1,9 +1,9 @@
 import React from "react";
 import {
   Drawer, DrawerContent, DrawerHeader, DrawerTitle, DrawerDescription,
-} from "./drawer";
-import { Badge } from "./badge";
-import { Button } from "./button";
+} from "@/components/ui/drawer";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Building2, MapPin, TrendingUp, Bot, Receipt, DollarSign, Calendar, ExternalLink } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 

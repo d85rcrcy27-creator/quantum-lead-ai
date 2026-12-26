@@ -1,7 +1,7 @@
 import React, { useMemo } from "react";
-import { Card } from "./card";
-import { Badge } from "./badge";
-import PaymentSourceBadge from "./PaymentSourceBadge";
+import { Card } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import PaymentSourceBadge from "@/components/payments/PaymentSourceBadge";
 import { CheckCircle2, CircleDashed, Hash } from "lucide-react";
 
 const LEGS = [

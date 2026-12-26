@@ -1,7 +1,7 @@
 const db = globalThis.__B44_DB__ || { auth:{ isAuthenticated: async()=>false, me: async()=>null }, entities:new Proxy({}, { get:()=>({ filter:async()=>[], get:async()=>null, create:async()=>({}), update:async()=>({}), delete:async()=>({}) }) }), integrations:{ Core:{ UploadFile:async()=>({ file_url:'' }) } } };
 
 
-import { appParams } from './app-params';
+import { appParams } from '@/lib/app-params';
 
 // The app's own MFA: sign-in challenge, enrollment and factor management, against the app's
 // /api/apps/<id>/auth/mfa routes. Credentials stay in memory, never in the URL or storage.

@@ -1,7 +1,7 @@
 import React from "react";
-import { Badge } from "./badge";
-import { cn } from "./utils";
-import { STRIPE, STRIKE, isLegacySource } from "./paymentSource";
+import { Badge } from "@/components/ui/badge";
+import { cn } from "@/lib/utils";
+import { STRIPE, STRIKE, isLegacySource } from "@/lib/paymentSource";
 
 const SOURCE_STYLES = {
   [STRIPE]: "bg-indigo-100 text-indigo-700 border-indigo-200",

@@ -1,5 +1,5 @@
 import React from "react";
-import { Card } from "./card";
+import { Card } from "@/components/ui/card";
 
 export default function StatCard({ label, value, sublabel, icon }) {
   return (

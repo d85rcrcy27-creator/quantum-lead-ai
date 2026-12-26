@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Check, Copy, ExternalLink } from "lucide-react";
-import { buildExplorerUrl, explorerName, truncateHash } from "./paymentProof";
-import { primaryReference } from "./paymentSource";
+import { buildExplorerUrl, explorerName, truncateHash } from "@/lib/paymentProof";
+import { primaryReference } from "@/lib/paymentSource";
 
 export default function PaymentReferenceCell({ record, txHash, txUrl, network }) {
   const [copied, setCopied] = useState(false);

@@ -1,6 +1,6 @@
 import React from "react";
-import { Badge } from "./badge";
-import { Button } from "./button";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Copy, ExternalLink, Check } from "lucide-react";
 
 const STATUS_STYLES = {

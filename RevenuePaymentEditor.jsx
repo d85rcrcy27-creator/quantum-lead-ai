@@ -1,10 +1,10 @@
 import React from "react";
-import { Card } from "./card";
-import { Badge } from "./badge";
+import { Card } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
 import { LockKeyhole } from "lucide-react";
 import PaymentValidationBadge from "./PaymentValidationBadge";
 import PaymentReferenceCell from "./PaymentReferenceCell";
-import { revenueValidation } from "./paymentSource";
+import { revenueValidation } from "@/lib/paymentSource";
 
 export default function RevenuePaymentEditor({ record }) {
   const state = revenueValidation(record);

@@ -1,14 +1,14 @@
 import React, { useEffect, useState } from "react";
-import { Button } from "./button";
-import { Input } from "./input";
-import { Label } from "./label";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { Loader2, Lock, Mail } from "lucide-react";
-import GoogleIcon from "./GoogleIcon";
-import MfaFlow from "./MfaFlow";
-import MfaManage from "./MfaManage";
-import { MfaHeader, MfaNotice, MfaScreen, useAppInfo } from "./MfaParts";
-import { finishSignIn, resumeMfa, signInToManageMfa, signInWithProvider } from "./authMfaFlow";
-import { safeReturnTo } from "./authReturnTo";
+import GoogleIcon from "@/components/GoogleIcon";
+import MfaFlow from "@/components/MfaFlow";
+import MfaManage from "@/components/MfaManage";
+import { MfaHeader, MfaNotice, MfaScreen, useAppInfo } from "@/components/MfaParts";
+import { finishSignIn, resumeMfa, signInToManageMfa, signInWithProvider } from "@/lib/authMfaFlow";
+import { safeReturnTo } from "@/lib/authReturnTo";
 
 const PROVIDERS = [
   { id: "google", flag: "enable_google_login", name: "Google" },

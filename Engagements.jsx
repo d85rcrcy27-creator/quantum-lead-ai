@@ -2,13 +2,13 @@ const db = globalThis.__B44_DB__ || { auth:{ isAuthenticated: async()=>false, me
 
 import React, { useState, useEffect, useCallback } from "react";
 
-import { Card } from "./card";
-import { Button } from "./button";
-import { Badge } from "./badge";
-import { useToast } from "./use-toast";
-import EngagementRow from "./EngagementRow";
-import EngagementCard from "./EngagementCard";
-import EngagementPaymentEditor from "./EngagementPaymentEditor";
+import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { useToast } from "@/components/ui/use-toast";
+import EngagementRow from "@/components/agency/EngagementRow";
+import EngagementCard from "@/components/agency/EngagementCard";
+import EngagementPaymentEditor from "@/components/payments/EngagementPaymentEditor";
 import {
   Drawer,
   DrawerContent,
@@ -16,9 +16,9 @@ import {
   DrawerTitle,
   DrawerDescription,
   DrawerFooter,
-} from "./drawer";
+} from "@/components/ui/drawer";
 import { Loader2, Copy, Check, RefreshCw } from "lucide-react";
-import { describeFunctionError } from "./functionError";
+import { describeFunctionError } from "@/lib/functionError";
 
 export default function Engagements() {
   const { toast } = useToast();
@@ -131,6 +131,26 @@ export default function Engagements() {
       }
     } catch (e) {
       toast({ title: "Payment request failed", description: describeFunctionError(e, "The payment request could not be created."), variant: "destructive" });
+    }
+  };
+
+
+  const handleStrikeInvoice = async (engagement) => {
+    const leg = engagement.down_payment_verified !== true ? "down_payment" : "final_payment";
+    try {
+      const res = await db.functions.invoke("createStrikeInvoice", {
+        engagement_id: engagement.id,
+        payment_type: leg,
+      });
+      if (!res.data?.ln_invoice) throw new Error(res.data?.error || "No Lightning invoice returned");
+      await navigator.clipboard.writeText(res.data.ln_invoice).catch(() => {});
+      toast({
+        title: "Strike Lightning invoice copied",
+        description: `Send this BOLT11 invoice to the customer to pay the ${leg === "down_payment" ? "deposit" : "final payment"} ($${res.data.amount}). Funds land in your Strike account; the engagement settles when Strike confirms PAID.`,
+      });
+      await loadData();
+    } catch (e) {
+      toast({ title: "Strike invoice failed", description: describeFunctionError(e, "The Strike invoice could not be created."), variant: "destructive" });
     }
   };
 
@@ -258,6 +278,12 @@ export default function Engagements() {
                   <Button className="min-h-11" onClick={() => handleSharePayment(selected)}>
                     <Copy className="h-4 w-4 mr-2" />
                     {selected.stripe_invoice_url && selected.stripe_customer_id ? "Copy Customer Link" : "Create Customer Payment Request"}
+                  </Button>
+                )}
+                {(selected.down_payment_verified !== true || selected.final_payment_verified !== true) && (
+                  <Button className="min-h-11" variant="outline" onClick={() => handleStrikeInvoice(selected)}>
+                    <Copy className="h-4 w-4 mr-2" />
+                    Create Strike Lightning Invoice
                   </Button>
                 )}
                 {selected.stripe_invoice_url && selected.stripe_customer_id && (

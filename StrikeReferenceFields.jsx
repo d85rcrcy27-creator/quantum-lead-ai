@@ -1,16 +1,16 @@
 import React from "react";
-import { Input } from "./input";
-import { Label } from "./label";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "./select";
+} from "@/components/ui/select";
 import { ExternalLink } from "lucide-react";
-import { cn } from "./utils";
-import { NETWORK_OPTIONS, buildExplorerUrl, explorerName } from "./paymentProof";
+import { cn } from "@/lib/utils";
+import { NETWORK_OPTIONS, buildExplorerUrl, explorerName } from "@/lib/paymentProof";
 
 const UNSET = "unspecified";
 
