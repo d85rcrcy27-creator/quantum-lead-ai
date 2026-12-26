@@ -17,6 +17,7 @@ import AgencyLayout from '@/components/AgencyLayout';
 import Dashboard from '@/Dashboard';
 import Engagements from '@/Engagements';
 import Vault from '@/Vault';
+import Assets from '@/Assets';
 import Settings from '@/Settings';
 import SecuritySettings from '@/SecuritySettings';
 import PaymentSuccess from '@/PaymentSuccess';
@@ -73,6 +74,7 @@ const AuthenticatedApp = () => {
           <Route path="/" element={<Dashboard />} />
           <Route path="/engagements" element={<Engagements />} />
           <Route path="/vault" element={<Vault />} />
+          <Route path="/assets" element={<Assets />} />
           <Route path="/concierge" element={<Concierge />} />
           <Route path="/settings" element={<Settings />} />
           <Route path="/security-settings" element={<SecuritySettings />} />
