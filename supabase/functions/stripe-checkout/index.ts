@@ -1,6 +1,6 @@
 // stripe-checkout: create Stripe Checkout sessions for engagement legs,
 // verify a session on return, and report Stripe diagnostics.
-// Secrets (Supabase Edge Function secrets): STRIPE_SECRET_KEY, APP_URL (optional).
+// Secrets (Supabase Edge Function secrets): STRIPE_SECRET_KEY (or STRIPE_API_KEY), APP_URL (optional).
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
 
@@ -123,7 +123,7 @@ Deno.serve(async (req: Request) => {
   if (req.method === "GET") return json({ service: "stripe-checkout", ready: true });
   if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405);
 
-  const stripeKey = Deno.env.get("STRIPE_SECRET_KEY");
+  const stripeKey = Deno.env.get("STRIPE_SECRET_KEY") || Deno.env.get("STRIPE_API_KEY");
   const appUrl = (Deno.env.get("APP_URL") ?? "https://quantum-lead-ai-sigma.vercel.app").replace(/\/$/, "");
 
   let body: any;
@@ -132,7 +132,7 @@ Deno.serve(async (req: Request) => {
   const db = admin();
 
   if (action === "diagnostics") {
-    if (!stripeKey) return json({ error: "stripe_not_configured", missing_secrets: ["STRIPE_SECRET_KEY"] }, 503);
+    if (!stripeKey) return json({ error: "stripe_not_configured", missing_secrets: ["STRIPE_SECRET_KEY or STRIPE_API_KEY"] }, 503);
     const acct = await stripe("/v1/account", stripeKey);
     if (!acct.ok) return json({ error: "stripe_account_lookup_failed", status: acct.status }, 502);
     const bal = await stripe("/v1/balance", stripeKey);
@@ -145,7 +145,7 @@ Deno.serve(async (req: Request) => {
   }
 
   if (action === "verify") {
-    if (!stripeKey) return json({ error: "stripe_not_configured", missing_secrets: ["STRIPE_SECRET_KEY"] }, 503);
+    if (!stripeKey) return json({ error: "stripe_not_configured", missing_secrets: ["STRIPE_SECRET_KEY or STRIPE_API_KEY"] }, 503);
     const sessionId = String(body?.session_id ?? "");
     if (!/^cs_[A-Za-z0-9_]+$/.test(sessionId)) return json({ verified: false, reason: "invalid_session_id" }, 400);
     const res = await stripe(`/v1/checkout/sessions/${encodeURIComponent(sessionId)}`, stripeKey);
@@ -169,7 +169,7 @@ Deno.serve(async (req: Request) => {
   const gate = await requireOwner(req, db, engagementId, leg);
   if (gate.error) return gate.error;
   const eng = gate.eng;
-  if (!stripeKey) return json({ error: "stripe_not_configured", missing_secrets: ["STRIPE_SECRET_KEY"], actor: gate.actor }, 503);
+  if (!stripeKey) return json({ error: "stripe_not_configured", missing_secrets: ["STRIPE_SECRET_KEY or STRIPE_API_KEY"], actor: gate.actor }, 503);
   if (eng[`${leg}_verified`] === true) return json({ error: "leg_already_paid" }, 409);
   const amount = Number(eng[leg]);
   if (!Number.isFinite(amount) || amount <= 0) return json({ error: "leg_amount_not_set" }, 422);
