@@ -1,6 +1,6 @@
 // stripe-webhook: verifies Stripe signatures and settles paid checkout
 // sessions into engagements/payments/revenue_log. Idempotent.
-// Secrets: STRIPE_WEBHOOK_SECRET (required), STRIPE_SECRET_KEY (optional re-fetch).
+// Secrets: STRIPE_WEBHOOK_SECRET (required), STRIPE_SECRET_KEY or STRIPE_API_KEY (optional re-fetch).
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
 
@@ -94,7 +94,7 @@ async function settleStripeSession(db: any, session: any, eventId: string) {
 
 
 Deno.serve(async (req: Request) => {
-  if (req.method === "GET") return json({ service: "stripe-webhook", ready: true });
+  if (req.method === "GET") return json({ service: "stripe-webhook", ready: true, stripe_key_configured: !!(Deno.env.get("STRIPE_SECRET_KEY") || Deno.env.get("STRIPE_API_KEY")) });
   if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405);
   const secret = Deno.env.get("STRIPE_WEBHOOK_SECRET");
   if (!secret) return json({ error: "webhook_not_configured", missing_secrets: ["STRIPE_WEBHOOK_SECRET"] }, 503);
