@@ -35,12 +35,19 @@ Deno.serve(async(req)=>{
     return json({ok:true,report:data,rows:rows??[]});
   }
   if(action==="payment_link"){
-    if(isService)return json({error:"payment_link_requires_user_jwt",detail:"Generate links on demand as the owner; autopilot does not create live links unattended."},403);
     const engagementId=String(body?.engagement_id??"");
     const leg=String(body?.leg??body?.payment_type??"down_payment");
     if(!engagementId||!["down_payment","final_payment"].includes(leg))return json({error:"engagement_id and valid leg required"},400);
-    const {data:eng}=await db.from("engagements").select("id,currency,payment_rail").eq("id",engagementId).maybeSingle();
+    const {data:eng}=await db.from("engagements").select("*").eq("id",engagementId).maybeSingle();
     if(!eng)return json({error:"engagement_not_found"},404);
+    // Autopilot (service-role) may generate a deposit link ONLY after customer
+    // agreement: proposal_accepted, leg unverified, amount > 0. Owner JWT unchanged.
+    const actor=isService?"service_role_autopilot":"owner_jwt";
+    if(isService&&!(eng.proposal_accepted===true&&eng[leg+"_verified"]!==true&&Number(eng[leg])>0)){
+      await db.from("audit_events").insert({owner_id:eng.created_by,event_type:"payment_link_rejected_pre_acceptance",source_app:"quantum-lead-ai",entity_type:"engagement",entity_id:engagementId,metadata:{actor,leg,proposal_accepted:eng.proposal_accepted===true}});
+      return json({error:"payment_link_requires_acceptance",detail:"Service-role deposit links require proposal_accepted=true, unverified leg, amount>0."},403);
+    }
+    await db.from("audit_events").insert({owner_id:eng.created_by,event_type:"payment_link_requested",source_app:"quantum-lead-ai",entity_type:"engagement",entity_id:engagementId,metadata:{actor,leg,amount:Number(eng[leg])}});
     const rail=String(body?.rail??eng.payment_rail??(String(eng.currency).toUpperCase()==="BTC"?"strike":"stripe")).toLowerCase();
     const fn=rail==="strike"?"strike-invoice":"stripe-checkout";
     const res=await fetch(`${url}/functions/v1/${fn}`,{method:"POST",
