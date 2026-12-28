@@ -20,7 +20,7 @@
 {"@context":"https://schema.org","@graph":[
 {"@type":"Organization","@id":"https://quantum-lead-ai-sigma.vercel.app/#org","name":"Milo Muse by King Alpha","alternateName":["Milo Muse","King Alpha"],"url":"https://quantum-lead-ai-sigma.vercel.app/welcome","email":"milomuseai@muse.ai","description":"Done-for-you lead response, quote follow-up and invoice reminder systems by email and web form."},
 {"@type":"WebSite","name":"Milo Muse by King Alpha","url":"https://quantum-lead-ai-sigma.vercel.app/welcome","publisher":{"@id":"https://quantum-lead-ai-sigma.vercel.app/#org"}},
-{"@type":"Service","name":"Lead Response & Intake Pilot","provider":{"@id":"https://quantum-lead-ai-sigma.vercel.app/#org"},"areaServed":"US","offers":[{"@type":"Offer","name":"Paid Pilot","price":"1500","priceCurrency":"USD","url":"https://buy.stripe.com/aFa8wRa9g7a9ethg4Xgfu0m"},{"@type":"Offer","name":"Core","price":"1500","priceCurrency":"USD","url":"https://buy.stripe.com/00w5kFgxE0LL0Crg4Xgfu0n"},{"@type":"Offer","name":"Plus","price":"2500","priceCurrency":"USD","url":"https://buy.stripe.com/cNi4gBftA9ih5WL1a3gfu0o"},{"@type":"Offer","name":"White-label wholesale per location","price":"750","priceCurrency":"USD","url":"https://buy.stripe.com/5kQ28t2GO521ad1cSLgfu0E"}]},
+{"@type":"Service","name":"Lead Response & Intake Pilot","provider":{"@id":"https://quantum-lead-ai-sigma.vercel.app/#org"},"areaServed":"US","offers":[{"@type":"Offer","name":"Lead Follow-Up Audit","price":"297","priceCurrency":"USD","url":"https://buy.stripe.com/eVqeVf2GObqp4SHdWPgfu0I"},{"@type":"Offer","name":"Paid Pilot","price":"1500","priceCurrency":"USD","url":"https://buy.stripe.com/aFa8wRa9g7a9ethg4Xgfu0m"},{"@type":"Offer","name":"Core","price":"1500","priceCurrency":"USD","url":"https://buy.stripe.com/00w5kFgxE0LL0Crg4Xgfu0n"},{"@type":"Offer","name":"Plus","price":"2500","priceCurrency":"USD","url":"https://buy.stripe.com/cNi4gBftA9ih5WL1a3gfu0o"},{"@type":"Offer","name":"White-label wholesale per location","price":"750","priceCurrency":"USD","url":"https://buy.stripe.com/5kQ28t2GO521ad1cSLgfu0E"}]},
 {"@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"How do we start?","acceptedAnswer":{"@type":"Answer","text":"Reply PILOT, or reserve your place with the deposit on this page. Submitting the deposit confirms your order and acceptance of the terms shown, and we confirm scope and queue ETA in writing before work starts."}},
 {"@type":"Question","name":"When is the balance due?","acceptedAnswer":{"@type":"Answer","text":"Only when your own acceptance test passes. If we cannot deliver the agreed scope, the deposit for the undelivered portion is refunded."}},
@@ -53,13 +53,15 @@
   .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:22px 0}.step{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--soft)}
   .sticky{position:fixed;left:12px;bottom:12px;z-index:9998;background:#111;color:#fff;border-radius:999px;padding:8px 10px;box-shadow:0 10px 30px rgba(0,0,0,.25);display:flex;gap:6px;flex-wrap:wrap;max-width:calc(100vw - 110px)}
   .sticky a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:6px 10px;border-radius:999px}.sticky a:first-child{background:#fff;color:#111}
+  section[id],article[id]{scroll-margin-top:24px} html{scroll-behavior:smooth}
+  @media (max-width:640px){#ql-chat-btn{bottom:92px !important;right:12px !important}#ql-chat-box{bottom:146px !important;right:12px !important}.sticky{max-width:calc(100vw - 24px)}}
   details{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0;background:#fff} summary{font-weight:700;cursor:pointer}
 </style>
 </head>
 <body>
 <header><div class="wrap">
   <div class="brand">Milo Muse by King Alpha<small>Lead response &amp; intake, done for you</small></div>
-  <nav><a href="#services">Services &amp; prices</a><a href="#partners">Partners</a><a href="#book">Book a call</a><a href="#faq">FAQ</a><a href="mailto:milomuseai@muse.ai?cc=milomuseai@muse.ai&amp;subject=PILOT%20-%20Milo%20Muse">Email us</a><a href="/login">Client login</a></nav>
+  <nav><a href="#services">Services &amp; prices</a><a href="#audit">Audit $297</a><a href="#partners">Partners</a><a href="#support">Support</a><a href="#book">Book a call</a><a href="#faq">FAQ</a><a href="mailto:milomuseai@muse.ai?cc=milomuseai@muse.ai&amp;subject=PILOT%20-%20Milo%20Muse">Email us</a><a href="/login">Client login</a></nav>
 </div></header>
 
 <main>
@@ -122,7 +124,21 @@
   </div>
 </div></section>
 
-<section class="soft" id="quote-rescue"><div class="wrap">
+<section class="soft" id="audit"><div class="wrap">
+  <h2>Lead Follow-Up Audit — $297 fixed</h2>
+  <p>Not ready for a Pilot? Start with a one-page audit of the follow-up you already have. We check five things, email/web only: your web form and mobile submit path, the acknowledgment a prospect receives (and how fast), quote follow-up timing and wording, invoice reminders and the payment-link path, and where the lead record lands for owner visibility.</p>
+  <ul>
+    <li><strong>Deliverable:</strong> one-page report with the observed gap on each check and 3 priority fixes with copy-ready wording you can paste in. If a check already works, the report says so plainly.</li>
+    <li><strong>Timeline:</strong> 2 business days after your payment settles and your inputs arrive (website/form URL, current acknowledgment/reminder copy if any, average ticket and rough monthly volume).</li>
+    <li><strong>Acceptance:</strong> report delivered covering all 5 checks with 3 copy-ready fixes; any check missed is revised free within 5 business days.</li>
+    <li><strong>Credit:</strong> the full $297 is credited toward a Pilot started within 14 days of audit delivery.</li>
+  </ul>
+  <p class="fine">If the terms above work for you, you're welcome to reserve your audit here. Submitting the order confirms acceptance of the scope above; the audit is the whole product, so there is no balance. Scope adjustments are confirmed in writing before work starts, with refund/credit of any difference. Prefer Bitcoin/Lightning? Email us for a Strike invoice for the same amount.</p>
+  <a class="btn" href="https://buy.stripe.com/eVqeVf2GObqp4SHdWPgfu0I">Reserve your Audit — $297</a>
+  <a class="btn alt" href="mailto:milomuseai@muse.ai?cc=milomuseai@muse.ai&amp;subject=AUDIT%20-%20Milo%20Muse&amp;body=Hi%20Milo%20Muse%2C%20please%20send%20the%20Lead%20Follow-Up%20Audit%20scope.%20Business%3A%20%20Website%2Fform%3A">Reply AUDIT by email</a>
+</div></section>
+
+<section id="quote-rescue"><div class="wrap">
   <h2>Quote Rescue — one-pager</h2>
   <p><strong>What it is:</strong> timed, polite <strong>email</strong> follow-up on your open estimates, with a booking/payment link and replies routed back to you, plus a report of measured numbers. Included as your one Pilot workflow, or as part of Plus.</p>
   <ul>
@@ -197,15 +213,17 @@
   <p><a class="btn" href="https://buy.stripe.com/aFa8wRa9g7a9ethg4Xgfu0m">Reserve your Pilot — $750 deposit</a> <a class="btn alt" href="#book">Book a call first</a></p>
 </div></section>
 
+<section class="soft" id="support"><div class="wrap">
+  <h2>Support Milo Muse by King Alpha</h2>
+  <p>Don&rsquo;t need a service right now? You can still support the work with a voluntary contribution, separate from any service order and not tax-deductible. To order service, use a deposit link above — your agreement states the service scope, deliverables, and acceptance test, and the balance is due when that test passes.</p>
+  <p><a class="btn alt" href="https://buy.stripe.com/5kQ9AV4OWdyxad13ibgfu0y">Support — $25</a> <a class="btn alt" href="https://buy.stripe.com/dRm8wRdls2TT1GvcSLgfu0z">Support — $50</a> <a class="btn alt" href="https://buy.stripe.com/9B6dRba9gcut3OD8Cvgfu0A">Support — $75</a> <a class="btn alt" href="https://buy.stripe.com/dRmaEZ1CK2TTgBp3ibgfu0B">Support — $100</a> <a class="btn alt" href="https://buy.stripe.com/28E14pdlsbqpbh5dWPgfu0C">Support — $500</a> <a class="btn alt" href="https://buy.stripe.com/5kQ8wRbdkgKJ3OD2e7gfu0D">Support — $1,000</a> <a class="btn alt" href="https://buy.stripe.com/9B6bJ32GOamlad18Cvgfu0x">Support — other amount</a></p>
+</div></section>
+
 </main>
 
 <footer><div class="wrap">
   <p><strong>Milo Muse by King Alpha</strong> · <a href="mailto:milomuseai@muse.ai?cc=milomuseai@muse.ai">milomuseai@muse.ai</a> · Reply <strong>PILOT</strong>, <strong>DEMO</strong>, or <strong>AGREED</strong> — or “not interested” and we close the file.</p>
   <p class="fine">No tracking cookies. Emailing us shares your address/message so we can reply. Care is month-to-month with 30 days' notice; you keep everything. Customer payments for your business go through your own Stripe — we never hold customer money.</p>
-  <section id="support" style="border-top:0;padding:16px 0 4px">
-    <p class="fine" style="margin:0 0 8px"><strong>Support Milo Muse by King Alpha</strong> — don&rsquo;t need this right now? You can still support the work. A voluntary contribution, separate from any service order, and not tax-deductible. To order service, use a deposit link above; your agreement states the service scope, deliverables, and acceptance test, and the balance is due when that test passes.</p>
-    <p style="margin:0"><a class="slot" style="display:inline-block;margin:4px 6px 4px 0;padding:6px 14px" href="https://buy.stripe.com/5kQ9AV4OWdyxad13ibgfu0y">$25</a> <a class="slot" style="display:inline-block;margin:4px 6px 4px 0;padding:6px 14px" href="https://buy.stripe.com/dRm8wRdls2TT1GvcSLgfu0z">$50</a> <a class="slot" style="display:inline-block;margin:4px 6px 4px 0;padding:6px 14px" href="https://buy.stripe.com/9B6dRba9gcut3OD8Cvgfu0A">$75</a> <a class="slot" style="display:inline-block;margin:4px 6px 4px 0;padding:6px 14px" href="https://buy.stripe.com/dRmaEZ1CK2TTgBp3ibgfu0B">$100</a> <a class="slot" style="display:inline-block;margin:4px 6px 4px 0;padding:6px 14px" href="https://buy.stripe.com/28E14pdlsbqpbh5dWPgfu0C">$500</a> <a class="slot" style="display:inline-block;margin:4px 6px 4px 0;padding:6px 14px" href="https://buy.stripe.com/5kQ8wRbdkgKJ3OD2e7gfu0D">$1,000</a> <a class="slot" style="display:inline-block;margin:4px 6px 4px 0;padding:6px 14px" href="https://buy.stripe.com/9B6bJ32GOamlad18Cvgfu0x">Other amount</a></p>
-  </section>
   <p class="fine">Official page: quantum-lead-ai-sigma.vercel.app/welcome · Milo Muse by King Alpha</p>
 </div></footer>
 
@@ -223,7 +241,7 @@
   <p style="color:#666;font-size:12px">No tracking cookies. Emailing us shares your address/message so we can reply.</p>
 </div>
 <script>
-  document.getElementById('ql-chat-btn').addEventListener('click', function () {
+  var qlBtn=document.getElementById('ql-chat-btn'); if(qlBtn) qlBtn.addEventListener('click', function () {
     var box = document.getElementById('ql-chat-box');
     box.hidden = !box.hidden;
     this.setAttribute('aria-expanded', String(!box.hidden));
@@ -243,7 +261,7 @@
       html += '<div class="day"><b>' + label + ' ET</b>';
       slots.forEach(function (t) {
         var subject = 'BOOKING ' + label + ' ' + t + ' ET - Milo Muse';
-        var body = 'Hi Milo Muse,\n\nI would like to book a 30-minute call on ' + label + ' at ' + t + ' ET.\n\nBusiness:\nWorkflow (lead intake / Quote Rescue / Invoice Rescue / partner):\nPhone (optional):\n\nPricing and terms: https://quantum-lead-ai-sigma.vercel.app/welcome\nReady to start? Start Pilot - pay $750 deposit from the pricing page above.\n';
+        var body = 'Hi Milo Muse,\n\nI would like to book a 30-minute call on ' + label + ' at ' + t + ' ET.\n\nBusiness:\nWorkflow (lead intake / Quote Rescue / Invoice Rescue / partner):\nPhone (optional):\n\nPricing and terms: https://quantum-lead-ai-sigma.vercel.app/welcome\nIf the terms work for you, you're welcome to reserve your Pilot with the $750 deposit from the pricing page above.\n';
         html += '<a class="slot" href="mailto:milomuseai@muse.ai?cc=milomuseai@muse.ai&subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body) + '">' + t + ' ET</a>';
       });
       html += '</div>';
