@@ -183,6 +183,8 @@
 <section class="soft" id="book"><div class="wrap">
   <h2>Book a call — next 30 days</h2>
   <p>Pick a business-day slot (Eastern Time). Clicking a time opens an email to <a href="mailto:milomuseai@muse.ai?cc=milomuseai@muse.ai">milomuseai@muse.ai</a> with that date and time in the subject — just press send and we confirm by reply, business hours. No account, no tracking cookies.</p>
+  <p>Ready to start instead of booking? <a class="btn" href="https://buy.stripe.com/aFa8wRa9g7a9ethg4Xgfu0m">Start Pilot — pay $750 deposit</a> <a class="btn alt" href="/welcome#services">See prices</a></p>
+  <p class="fine">Pilot $1,500 total; paying the deposit accepts the terms on this pricing page and places the order. Balance due only on acceptance test.</p>
   <div class="days" id="days"><p class="fine">Loading available days… If this does not load, email <a href="mailto:milomuseai@muse.ai?cc=milomuseai@muse.ai&amp;subject=BOOKING%20-%20Milo%20Muse">milomuseai@muse.ai</a> with a time that suits you.</p></div>
 </div></section>
 <section id="faq"><div class="wrap">
@@ -213,7 +215,10 @@
 <div id="ql-chat-box" hidden style="position:fixed;right:18px;bottom:72px;z-index:9999;width:min(340px,90vw);background:#fff;color:#111;border:1px solid #ddd;border-radius:16px;padding:16px;box-shadow:0 12px 40px rgba(0,0,0,.18);font:14px/1.5 system-ui">
   <strong>Milo Muse</strong> <span style="color:#666">(AI assistant)</span><br /><span style="color:#666">King Alpha</span>
   <p>Hi — questions about a paid pilot? Reply by email, we answer business hours.</p>
-  <p><a href="mailto:milomuseai@muse.ai?cc=milomuseai@muse.ai&amp;subject=PILOT%20-%20Milo%20Muse">PILOT — one-page scope</a><br />
+  <p><a href="https://buy.stripe.com/aFa8wRa9g7a9ethg4Xgfu0m"><strong>Start Pilot — pay $750 deposit</strong></a><br />
+  <span style="color:#666;font-size:12px">Pilot $1,500 total; paying the deposit accepts the terms on the pricing page and places the order. Balance due only on acceptance test.</span><br />
+  <a href="/welcome">See prices</a><br />
+  <a href="mailto:milomuseai@muse.ai?cc=milomuseai@muse.ai&amp;subject=PILOT%20-%20Milo%20Muse">PILOT — one-page scope</a><br />
   <a href="mailto:milomuseai@muse.ai?cc=milomuseai@muse.ai&amp;subject=DEMO%20-%20Milo%20Muse">DEMO — simulated demo</a></p>
   <p style="color:#666;font-size:12px">No tracking cookies. Emailing us shares your address/message so we can reply.</p>
 </div>
@@ -238,7 +243,7 @@
       html += '<div class="day"><b>' + label + ' ET</b>';
       slots.forEach(function (t) {
         var subject = 'BOOKING ' + label + ' ' + t + ' ET - Milo Muse';
-        var body = 'Hi Milo Muse,\n\nI would like to book a 30-minute call on ' + label + ' at ' + t + ' ET.\n\nBusiness:\nWorkflow (lead intake / Quote Rescue / Invoice Rescue / partner):\nPhone (optional):\n';
+        var body = 'Hi Milo Muse,\n\nI would like to book a 30-minute call on ' + label + ' at ' + t + ' ET.\n\nBusiness:\nWorkflow (lead intake / Quote Rescue / Invoice Rescue / partner):\nPhone (optional):\n\nPricing and terms: https://quantum-lead-ai-sigma.vercel.app/welcome\nReady to start? Start Pilot - pay $750 deposit from the pricing page above.\n';
         html += '<a class="slot" href="mailto:milomuseai@muse.ai?cc=milomuseai@muse.ai&subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body) + '">' + t + ' ET</a>';
       });
       html += '</div>';
