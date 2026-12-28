@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /welcome
+Allow: /offer
+Allow: /pricing
+Disallow: /assets
+Disallow: /login
+Sitemap: https://quantum-lead-ai-sigma.vercel.app/sitemap.xml

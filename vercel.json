@@ -1,8 +1,24 @@
 {
   "rewrites": [
-    { "source": "/welcome", "destination": "/welcome.html" },
-    { "source": "/offer", "destination": "/welcome.html" },
-    { "source": "/pricing", "destination": "/welcome.html" },
-    { "source": "/(.*)", "destination": "/index.html" }
+    {
+      "source": "/",
+      "destination": "/welcome.html"
+    },
+    {
+      "source": "/welcome",
+      "destination": "/welcome.html"
+    },
+    {
+      "source": "/offer",
+      "destination": "/welcome.html"
+    },
+    {
+      "source": "/pricing",
+      "destination": "/welcome.html"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
   ]
 }
