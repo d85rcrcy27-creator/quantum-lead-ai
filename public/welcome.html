@@ -20,7 +20,7 @@
 {"@context":"https://schema.org","@graph":[
 {"@type":"Organization","@id":"https://quantum-lead-ai-sigma.vercel.app/#org","name":"Milo Muse by King Alpha","alternateName":["Milo Muse","King Alpha"],"url":"https://quantum-lead-ai-sigma.vercel.app/welcome","email":"milomuseai@muse.ai","description":"Done-for-you lead response, quote follow-up and invoice reminder systems by email and web form."},
 {"@type":"WebSite","name":"Milo Muse by King Alpha","url":"https://quantum-lead-ai-sigma.vercel.app/welcome","publisher":{"@id":"https://quantum-lead-ai-sigma.vercel.app/#org"}},
-{"@type":"Service","name":"Lead Response & Intake Pilot","provider":{"@id":"https://quantum-lead-ai-sigma.vercel.app/#org"},"areaServed":"US","offers":[{"@type":"Offer","name":"Lead Follow-Up Audit","price":"297","priceCurrency":"USD","url":"https://buy.stripe.com/eVqeVf2GObqp4SHdWPgfu0I"},{"@type":"Offer","name":"Paid Pilot","price":"1500","priceCurrency":"USD","url":"https://buy.stripe.com/aFa8wRa9g7a9ethg4Xgfu0m"},{"@type":"Offer","name":"Core","price":"1500","priceCurrency":"USD","url":"https://buy.stripe.com/00w5kFgxE0LL0Crg4Xgfu0n"},{"@type":"Offer","name":"Plus","price":"2500","priceCurrency":"USD","url":"https://buy.stripe.com/cNi4gBftA9ih5WL1a3gfu0o"},{"@type":"Offer","name":"White-label wholesale per location","price":"750","priceCurrency":"USD","url":"https://buy.stripe.com/5kQ28t2GO521ad1cSLgfu0E"}]},
+{"@type":"Service","name":"Lead Response & Intake Pilot","provider":{"@id":"https://quantum-lead-ai-sigma.vercel.app/#org"},"areaServed":"US","offers":[{"@type":"Offer","name":"Lead Follow-Up Audit","description":"One-page audit, $297 fixed, credited toward a Pilot started within 14 days of delivery.","price":"297","priceCurrency":"USD","url":"https://buy.stripe.com/eVqeVf2GObqp4SHdWPgfu0I"},{"@type":"Offer","name":"Paid Pilot deposit","description":"$750 deposit on a $1,500 fixed Pilot; balance due only after your acceptance test passes.","price":"750","priceCurrency":"USD","url":"https://buy.stripe.com/aFa8wRa9g7a9ethg4Xgfu0m"},{"@type":"Offer","name":"Core deposit","description":"$750 deposit on Core ($1,500 plus $297/month care after acceptance); balance due only after your acceptance test passes.","price":"750","priceCurrency":"USD","url":"https://buy.stripe.com/00w5kFgxE0LL0Crg4Xgfu0n"},{"@type":"Offer","name":"Plus deposit","description":"$1,250 deposit on Plus ($2,500 plus $497/month care after acceptance); balance due only after your acceptance test passes.","price":"1250","priceCurrency":"USD","url":"https://buy.stripe.com/cNi4gBftA9ih5WL1a3gfu0o"},{"@type":"Offer","name":"White-label wholesale setup per location","description":"$750 setup per location plus $150/month care after acceptance.","price":"750","priceCurrency":"USD","url":"https://buy.stripe.com/5kQ28t2GO521ad1cSLgfu0E"}]},
 {"@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"How do we start?","acceptedAnswer":{"@type":"Answer","text":"Reply PILOT, or reserve your place with the deposit on this page. Submitting the deposit confirms your order and acceptance of the terms shown, and we confirm scope and queue ETA in writing before work starts."}},
 {"@type":"Question","name":"When is the balance due?","acceptedAnswer":{"@type":"Answer","text":"Only when your own acceptance test passes. If we cannot deliver the agreed scope, the deposit for the undelivered portion is refunded."}},
@@ -37,15 +37,15 @@
   .hero{padding:56px 0 40px} h1{font-size:clamp(30px,5vw,48px);line-height:1.12;margin:0 0 16px}
   h2{font-size:28px;margin:0 0 12px} h3{margin:0 0 8px} .lede{font-size:19px;color:var(--mut);max-width:760px}
   section{padding:40px 0;border-top:1px solid var(--line)} .soft{background:var(--soft)}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:20px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:16px;margin-top:20px}
   .card{border:1px solid var(--line);border-radius:16px;padding:22px;background:#fff}
   .price{font-size:30px;font-weight:800;margin:8px 0} .price small{font-size:15px;font-weight:500;color:var(--mut)}
   .btn{display:inline-block;background:var(--acc);color:#fff;text-decoration:none;font-weight:700;padding:12px 18px;border-radius:999px;margin:10px 8px 4px 0}
   .btn.alt{background:#fff;color:var(--ink);border:1px solid var(--ink)}
   .fine{font-size:13px;color:var(--mut)} ul{padding-left:20px} li{margin:6px 0}
-  table{border-collapse:collapse;width:100%;margin:16px 0;background:#fff} th,td{border:1px solid var(--line);padding:10px 12px;text-align:left}
+  table{border-collapse:collapse;width:100%;margin:16px 0;background:#fff;display:block;overflow-x:auto;-webkit-overflow-scrolling:touch} th,td{border:1px solid var(--line);padding:10px 12px;text-align:left}
   .callout{border:1px solid var(--line);border-left:4px solid var(--ink);border-radius:12px;padding:18px 20px;background:#fff}
-  .days{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:16px}
+  .days{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,100%),1fr));gap:12px;margin-top:16px}
   .day{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff} .day b{display:block;margin-bottom:8px;font-size:14px}
   .slot{display:block;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 10px;margin:5px 0;font-size:14px;text-align:center}
   .slot:hover{background:var(--ink);color:#fff}
@@ -54,7 +54,7 @@
   .sticky{position:fixed;left:12px;bottom:12px;z-index:9998;background:#111;color:#fff;border-radius:999px;padding:8px 10px;box-shadow:0 10px 30px rgba(0,0,0,.25);display:flex;gap:6px;flex-wrap:wrap;max-width:calc(100vw - 110px)}
   .sticky a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:6px 10px;border-radius:999px}.sticky a:first-child{background:#fff;color:#111}
   section[id],article[id]{scroll-margin-top:24px} html{scroll-behavior:smooth}
-  @media (max-width:640px){#ql-chat-btn{bottom:92px !important;right:12px !important}#ql-chat-box{bottom:146px !important;right:12px !important}.sticky{max-width:calc(100vw - 24px)}}
+  @media (max-width:640px){#ql-chat-btn{bottom:92px !important;right:12px !important}#ql-chat-box{bottom:146px !important;right:12px !important}.sticky{max-width:calc(100vw - 24px);padding:6px 8px}.sticky a{font-size:13px;padding:5px 8px}nav a{margin-left:10px;display:inline-block;margin-bottom:6px}.hero{padding:36px 0 28px}}
   details{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0;background:#fff} summary{font-weight:700;cursor:pointer}
 </style>
 </head>
@@ -191,8 +191,8 @@
   <h2>What is — and is not — included</h2>
   <div class="callout">
     <p><strong>Included today:</strong> email and web-form intake, email acknowledgment and follow-up, structured summaries, pipeline records, booking links into your existing calendar, failure alerts, and monthly measured reporting on Plus/Core care. You own your accounts and data; least-access only.</p>
-    <p><strong>Not included:</strong> phone or missed-call text-back, SMS, AI voice receptionist or after-hours answering, Jobber/Housecall Pro/ServiceTitan write-back (structured lead summary to your dispatcher inbox is the promised fallback), a client dashboard, 24/7 monitoring or any SLA, or a rollout-speed guarantee. Phone/SMS/voice can be scoped as add-ons inside <em>your own</em> telephony/vendor account; carrier approval timing is outside our control, so no go-live date is promised for them.</p>
-    <p><strong>The guarantee we do make:</strong> you run the acceptance test yourself — submit a test lead (or test quote/invoice) and see the acknowledgment, summary, and record. Balance is due only when that test passes. If we cannot deliver the agreed scope, the deposit for the undelivered portion is refunded.</p>
+    <p><strong>Not included:</strong> phone or missed-call text-back, SMS, AI voice receptionist or after-hours answering, Jobber/Housecall Pro/ServiceTitan write-back (structured lead summary to your dispatcher inbox is the promised fallback), a client dashboard, 24/7 monitoring or any SLA, or a rollout-speed promise. Phone/SMS/voice can be scoped as add-ons inside <em>your own</em> telephony/vendor account; carrier approval timing is outside our control, so no go-live date is promised for them.</p>
+    <p><strong>What you can test before any balance is due:</strong> you run the acceptance test yourself — submit a test lead (or test quote/invoice) and see the acknowledgment, summary, and record. Balance is due only when that test passes. If we cannot deliver the agreed scope, the deposit for the undelivered portion is refunded.</p>
   </div>
 </div></section>
 
@@ -230,7 +230,7 @@
 <div class="sticky" aria-label="Quick actions"><a href="https://buy.stripe.com/aFa8wRa9g7a9ethg4Xgfu0m">Reserve Pilot — $750 deposit</a><a href="#book">Book call</a><a href="mailto:milomuseai@muse.ai?cc=milomuseai@muse.ai&amp;subject=PILOT%20-%20Milo%20Muse">Email PILOT</a></div>
 <!-- Milo Muse inbound chat: click-to-open, no cookies, no tracking, no auto pop-up -->
 <button id="ql-chat-btn" type="button" aria-label="Chat with Milo Muse" aria-expanded="false" aria-controls="ql-chat-box" style="position:fixed;right:18px;bottom:18px;z-index:9999;border:0;border-radius:999px;padding:12px 18px;background:#111;color:#fff;cursor:pointer;font:600 14px system-ui">Chat</button>
-<div id="ql-chat-box" hidden style="position:fixed;right:18px;bottom:72px;z-index:9999;width:min(340px,90vw);background:#fff;color:#111;border:1px solid #ddd;border-radius:16px;padding:16px;box-shadow:0 12px 40px rgba(0,0,0,.18);font:14px/1.5 system-ui">
+<div id="ql-chat-box" hidden role="dialog" aria-label="Chat with Milo Muse" style="position:fixed;right:18px;bottom:72px;z-index:9999;width:min(340px,90vw);background:#fff;color:#111;border:1px solid #ddd;border-radius:16px;padding:16px;box-shadow:0 12px 40px rgba(0,0,0,.18);font:14px/1.5 system-ui">
   <strong>Milo Muse</strong> <span style="color:#666">(AI assistant)</span><br /><span style="color:#666">King Alpha</span>
   <p>Hi — questions about a paid pilot? Reply by email, we answer business hours.</p>
   <p><a href="https://buy.stripe.com/aFa8wRa9g7a9ethg4Xgfu0m"><strong>Reserve your Pilot — $750 deposit</strong></a><br />
@@ -242,7 +242,7 @@
 </div>
 <script>
   var qlBtn=document.getElementById('ql-chat-btn'); if(qlBtn) qlBtn.addEventListener('click', function () {
-    var box = document.getElementById('ql-chat-box');
+    var box = document.getElementById('ql-chat-box'); if (!box) return;
     box.hidden = !box.hidden;
     this.setAttribute('aria-expanded', String(!box.hidden));
   });
@@ -250,18 +250,20 @@
   (function () {
     var slots = ['9:00 AM', '10:00 AM', '11:00 AM', '1:00 PM', '2:00 PM', '3:00 PM', '4:00 PM'];
     var daysEl = document.getElementById('days');
-    var fmtDay = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
-    var fmtParts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'short' });
+    var fmtDay = new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+    var etParts = {};
+    new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(new Date()).forEach(function (x) { etParts[x.type] = +x.value; });
     var html = '', added = 0;
     for (var i = 1; i <= 30; i++) {
-      var d = new Date(Date.now() + i * 86400000);
-      var wd = fmtParts.format(d);
-      if (wd === 'Sat' || wd === 'Sun') continue;
+      var d = new Date(Date.UTC(etParts.year, etParts.month - 1, etParts.day + i, 12));
+      var wd = d.getUTCDay();
+      var md = (d.getUTCMonth() + 1) + '-' + d.getUTCDate();
+      if (wd === 0 || wd === 6 || md === '1-1' || md === '7-4' || md === '12-25') continue;
       var label = fmtDay.format(d);
       html += '<div class="day"><b>' + label + ' ET</b>';
       slots.forEach(function (t) {
         var subject = 'BOOKING ' + label + ' ' + t + ' ET - Milo Muse';
-        var body = 'Hi Milo Muse,\n\nI would like to book a 30-minute call on ' + label + ' at ' + t + ' ET.\n\nBusiness:\nWorkflow (lead intake / Quote Rescue / Invoice Rescue / partner):\nPhone (optional):\n\nPricing and terms: https://quantum-lead-ai-sigma.vercel.app/welcome\nIf the terms work for you, you're welcome to reserve your Pilot with the $750 deposit from the pricing page above.\n';
+        var body = 'Hi Milo Muse,\n\nI would like to book a 30-minute call on ' + label + ' at ' + t + ' ET.\n\nBusiness:\nWorkflow (lead intake / Quote Rescue / Invoice Rescue / partner):\nPhone (optional):\n\nPricing and terms: https://quantum-lead-ai-sigma.vercel.app/welcome\nIf the terms work for you, you are welcome to reserve your Pilot with the $750 deposit from the pricing page above.\n';
         html += '<a class="slot" href="mailto:milomuseai@muse.ai?cc=milomuseai@muse.ai&subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body) + '">' + t + ' ET</a>';
       });
       html += '</div>';
