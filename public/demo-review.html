@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Milo Muse by King Alpha — Demo Review</title>
+<meta name="description" content="Simulated demo of email and web-form lead follow-up by Milo Muse by King Alpha, with a short review and improvement comment box.">
+<style>
+:root{color-scheme:light dark;--bg:#f7f7f5;--card:#fff;--text:#17202a;--muted:#5b6770;--line:#d9dee3;--accent:#14532d;--accent-text:#fff;--soft:#eef6f0}
+@media(prefers-color-scheme:dark){:root{--bg:#111418;--card:#1a1f26;--text:#f2f4f7;--muted:#aab4bf;--line:#343d47;--accent:#2f855a;--soft:#18251d}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+main{max-width:880px;margin:0 auto;padding:28px 18px 56px}h1{font-size:2rem;line-height:1.15;margin:.2rem 0}h2{margin-top:0}h3{margin-bottom:.35rem}
+.eyebrow{font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);font-size:.82rem}.lede{font-size:1.08rem;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin:18px 0;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.notice{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}.grid .card{margin:0}
+ol.steps li{margin:.65rem 0}ul{padding-left:1.25rem}li{margin:.35rem 0}.small{color:var(--muted);font-size:.94rem}
+button,.button{display:inline-block;border:0;border-radius:999px;background:var(--accent);color:var(--accent-text);padding:12px 20px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+button.secondary{background:transparent;color:var(--text);border:1px solid var(--line)}
+#log{margin-top:16px;display:grid;gap:10px}.event{border-left:4px solid var(--accent);background:var(--soft);padding:10px 14px;border-radius:0 10px 10px 0}
+label,.group-label{display:block;font-weight:650;margin:16px 0 6px}textarea,input[type=text],input[type=email]{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);font:inherit}
+textarea{min-height:120px;resize:vertical}.choices{display:grid;gap:8px}.choices label{font-weight:400;margin:0;display:flex;gap:10px;align-items:flex-start}
+.rating{display:flex;flex-wrap:wrap;gap:8px}.rating label{margin:0;border:1px solid var(--line);border-radius:999px;padding:8px 13px;cursor:pointer;font-weight:600}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}footer{color:var(--muted);font-size:.94rem;margin-top:28px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<p class="eyebrow">Milo Muse by King Alpha</p>
+<h1>See how a web lead gets followed up</h1>
+<p class="lede">A clear, step-by-step look at the email and web-form follow-up system, what is included, how you test it, and how to tell us what would make it better for your business.</p>
+<p class="notice"><strong>Simulated demo with test data.</strong> This page shows how the agreed workflow is designed to run. It is not a live customer system, and no real lead, message, or payment is created here.</p>
+
+<section class="card" aria-labelledby="demo-heading">
+<h2 id="demo-heading">The demo</h2>
+<p>Choose <strong>Run the demo</strong> and watch one test lead move from first inquiry to a clear next step.</p>
+<button type="button" id="runDemo">Run the demo</button>
+<div id="log" aria-live="polite"></div>
+</section>
+
+<section class="grid" aria-label="What is included and what can be added">
+<article class="card">
+<h2>What the agreed Pilot includes</h2>
+<p>The Pilot covers <strong>one workflow</strong> chosen in writing before work starts:</p>
+<ul>
+<li><strong>New leads:</strong> web-form intake, an email acknowledgment within about 60 seconds, a clear summary to your inbox, a simple lead record, a booking link into your existing calendar, and one polite follow-up if the person goes quiet.</li>
+<li><strong>Quote follow-up:</strong> timed email follow-up on open estimates, with a booking or payment link and replies routed to you.</li>
+<li><strong>Invoice reminders:</strong> polite email reminders on open invoices with a payment link, marked paid only when payment is confirmed received.</li>
+</ul>
+<p>Your written agreement names the exact workflow, price, deposit, balance, start estimate, and the test you will run before the balance is due.</p>
+</article>
+
+<article class="card">
+<h2>Helpful additions, by request</h2>
+<p>Customer satisfaction matters to us, and we are glad to look at additions that would help your business. Additions are handled openly so there are no surprises:</p>
+<ol class="steps">
+<li>Tell us what you would like added.</li>
+<li>We confirm in writing whether it fits, what it includes, the price, and how you will test it.</li>
+<li>If the terms work for you, the deposit for that addition is reserved through the secure link in that written quote.</li>
+<li>Work on the addition begins after that deposit is confirmed received and any access we need is in hand.</li>
+</ol>
+<p>Examples can include a second workflow, quote or invoice follow-up, review requests sent equally to all customers, or deposit-link setup in your own Stripe account. Phone, texting, and voice tools can be quoted as additions inside your own vendor account; carrier or vendor approval timing is outside our control, so a go-live date is confirmed only when that approval exists.</p>
+</article>
+</section>
+
+<section class="card" aria-labelledby="scope-heading">
+<h2 id="scope-heading">Scope, testing, and satisfaction</h2>
+<ul>
+<li><strong>We deliver what the agreement says.</strong> The agreement is the shared checklist for the work, price, and test.</li>
+<li><strong>You run the acceptance test.</strong> For new leads, you submit a test inquiry and check the acknowledgment, inbox summary, lead record, and follow-up rule. The balance is due only when that agreed test passes.</li>
+<li><strong>If something in the agreed scope is not working,</strong> tell us and we fix the defect. The agreement includes a 14-day defect-fix window and one wording revision round after delivery.</li>
+<li><strong>If you would like something beyond the agreed scope,</strong> we are happy to quote it as an addition using the steps above. That keeps the original job on track and makes the extra work, price, and timing clear before it begins.</li>
+<li><strong>You own your accounts and data.</strong> We ask only for the access the job needs, and you can remove that access.</li>
+</ul>
+</section>
+
+<section class="card" aria-labelledby="prices-heading">
+<h2 id="prices-heading">Prices, in plain terms</h2>
+<ul>
+<li><strong>Pilot: $1,500 fixed</strong> for one agreed workflow, with a $750 reserve deposit. The remaining $750 balance is due only after your acceptance test passes.</li>
+<li><strong>Lead Follow-Up Audit: $297 fixed,</strong> credited toward a Pilot started within 14 days of audit delivery.</li>
+<li><strong>Partner pricing (under your brand): $750 setup + $150/month per location.</strong> Monthly service starts only after your acceptance test passes.</li>
+</ul>
+<p>If we quoted you different terms in writing, your written quote stands — this page shows our standard prices.</p>
+<p><a class="button secondary" href="https://quantum-lead-ai-sigma.vercel.app/welcome">See prices, terms, and reserve options</a></p>
+</section>
+
+<section class="card" aria-labelledby="review-heading">
+<h2 id="review-heading">Tell us how we can improve</h2>
+<p>After reviewing the demo, please share what was clear, what was confusing, and anything you would like changed or added. Your comments help us improve the demo and shape the right scope for your business.</p>
+
+<label for="name">Your name</label>
+<input id="name" type="text" autocomplete="name">
+
+<label for="business">Business name</label>
+<input id="business" type="text" autocomplete="organization">
+
+<label for="email">Email for our reply</label>
+<input id="email" type="email" autocomplete="email">
+
+<p class="group-label" id="clarity-label">How clear was the demo?</p>
+<div class="rating" role="radiogroup" aria-labelledby="clarity-label">
+<label><input type="radio" name="clarity" value="1 out of 5"> 1</label>
+<label><input type="radio" name="clarity" value="2 out of 5"> 2</label>
+<label><input type="radio" name="clarity" value="3 out of 5"> 3</label>
+<label><input type="radio" name="clarity" value="4 out of 5"> 4</label>
+<label><input type="radio" name="clarity" value="5 out of 5"> 5</label>
+</div>
+<p class="small">1 means not clear yet. 5 means clear and easy to follow.</p>
+
+<p class="group-label" id="satisfaction-label">How satisfied are you with what you saw?</p>
+<div class="rating" role="radiogroup" aria-labelledby="satisfaction-label">
+<label><input type="radio" name="satisfaction" value="1 out of 5"> 1</label>
+<label><input type="radio" name="satisfaction" value="2 out of 5"> 2</label>
+<label><input type="radio" name="satisfaction" value="3 out of 5"> 3</label>
+<label><input type="radio" name="satisfaction" value="4 out of 5"> 4</label>
+<label><input type="radio" name="satisfaction" value="5 out of 5"> 5</label>
+</div>
+<p class="small">1 means not satisfied yet — please tell us below what would help. 5 means very satisfied.</p>
+
+<label for="liked">What worked well?</label>
+<textarea id="liked" aria-describedby="liked-hint"></textarea>
+<p class="small" id="liked-hint">For example, the part that was most useful or clear.</p>
+
+<label for="improve">What could we improve?</label>
+<textarea id="improve" aria-describedby="improve-hint"></textarea>
+<p class="small" id="improve-hint">For example, anything confusing, missing, or not right for your business.</p>
+
+<p class="group-label">Would you like us to quote any addition?</p>
+<div class="choices">
+<label><input type="checkbox" class="addon" value="Quote follow-up"> Quote follow-up for open estimates</label>
+<label><input type="checkbox" class="addon" value="Invoice reminders"> Invoice reminders with a payment link</label>
+<label><input type="checkbox" class="addon" value="Review requests"> Review requests sent equally to all customers</label>
+<label><input type="checkbox" class="addon" value="Deposit-link setup in our own Stripe"> Deposit-link setup in our own Stripe account</label>
+<label><input type="checkbox" class="addon" value="Phone, texting, or voice addition in our own vendor account"> Phone, texting, or voice addition in our own vendor account</label>
+<label><input type="checkbox" class="addon" value="Something else described in my comments"> Something else, described in my comments</label>
+</div>
+
+<p class="group-label">What would you like next?</p>
+<div class="choices">
+<label><input type="radio" name="nextStep" value="Please send the Pilot agreement and reserve-deposit link"> Please send the Pilot agreement and reserve-deposit link</label>
+<label><input type="radio" name="nextStep" value="Please answer my questions first"> Please answer my questions first</label>
+<label><input type="radio" name="nextStep" value="Please quote the addition I selected"> Please quote the addition I selected</label>
+<label><input type="radio" name="nextStep" value="Not interested"> Not interested</label>
+</div>
+
+<div class="actions">
+<button type="button" id="sendReview">Send my review by email</button>
+<a class="button secondary" href="https://quantum-lead-ai-sigma.vercel.app/welcome">See prices, terms, and reserve options</a>
+</div>
+<p class="small">Choosing “Send my review by email” opens your email app with your answers filled in, addressed to milomuseai@muse.ai. Nothing is sent until you review it and choose Send in your email app. Please do not include passwords, payment details, or confidential customer information in the comment box. If your email app does not open, you can email <a href="mailto:milomuseai@muse.ai?subject=Demo%20review%20and%20improvement%20comments">milomuseai@muse.ai</a> directly with your comments.</p>
+</section>
+
+<footer>
+<p><strong>Milo Muse by King Alpha</strong> · <a href="mailto:milomuseai@muse.ai">milomuseai@muse.ai</a> · Pricing and terms: <a href="https://quantum-lead-ai-sigma.vercel.app/welcome">quantum-lead-ai-sigma.vercel.app/welcome</a></p>
+<p>Reply <strong>PILOT</strong>, <strong>DEMO</strong>, or <strong>AGREED</strong>, or reply “not interested” and we will close the file.</p>
+<p>Pilot $1,500 with a $750 reserve deposit. Submitting the deposit confirms your order and acceptance of the written terms. The remaining balance is due only after your acceptance test passes. Prefer Bitcoin or Lightning? Reply by email and we will send a Strike invoice for the same deposit amount. If we quoted you different terms in writing, your written quote stands.</p>
+<p class="small">Do not need this right now? You can still <a href="https://quantum-lead-ai-sigma.vercel.app/welcome#support">support the work</a> with a voluntary contribution, separate from any service order.</p>
+</footer>
+</main>
+<script>
+const steps=[
+"1. A customer submits your web form with a service request and contact details. (Test data)",
+"2. Within about 60 seconds, the customer receives a friendly email acknowledgment with a booking link.",
+"3. Your inbox receives a clear summary: who contacted you, what they need, and how urgent it sounds.",
+"4. A simple lead record is created so the inquiry is not lost in a spreadsheet or inbox thread.",
+"5. If the customer goes quiet, one polite follow-up is sent. Then a person takes over; there are no spam sequences.",
+"6. When you are ready to test your own setup, you submit a test lead and check each step yourself before the balance is due."
+];
+const log=document.getElementById('log');
+document.getElementById('runDemo').addEventListener('click',()=>{
+  log.innerHTML='';
+  steps.forEach((step,index)=>{
+    setTimeout(()=>{
+      const item=document.createElement('div');
+      item.className='event';
+      item.textContent=step;
+      log.appendChild(item);
+    },index*650);
+  });
+});
+function value(id){return document.getElementById(id).value.trim();}
+function chosen(name){const item=document.querySelector('input[name="'+name+'"]:checked');return item?item.value:'Not selected';}
+document.getElementById('sendReview').addEventListener('click',()=>{
+  const additions=[...document.querySelectorAll('.addon:checked')].map(item=>item.value);
+  const body=[
+"Hello Milo Muse,",
+"",
+"I reviewed the simulated demo. Here is my feedback:",
+"",
+"Name: "+(value('name')||'Not provided'),
+"Business: "+(value('business')||'Not provided'),
+"Reply email: "+(value('email')||'Not provided'),
+"Demo clarity: "+chosen('clarity'),
+"Satisfaction: "+chosen('satisfaction'),
+"",
+"What worked well:",
+value('liked')||'Not provided',
+"",
+"What could be improved:",
+value('improve')||'Not provided',
+"",
+"Additions I would like quoted:",
+additions.length?additions.join(', '):'None selected',
+"",
+"What I would like next:",
+chosen('nextStep'),
+"",
+"Thank you."
+  ].join('\n');
+  window.location.href='mailto:milomuseai@muse.ai?subject='+encodeURIComponent('Demo review and improvement comments')+'&body='+encodeURIComponent(body);
+});
+</script>
+<!-- Questions chat: click-to-open, AI disclosure, no cookies/tracking, no auto pop-up -->
+<button id="ql-chat-btn" type="button" aria-label="Chat with Milo Muse" aria-expanded="false" aria-controls="ql-chat-box" style="position:fixed;right:18px;bottom:18px;z-index:9999;border:0;border-radius:999px;padding:12px 18px;background:#14532d;color:#fff;cursor:pointer;font:600 14px system-ui">Chat — questions?</button>
+<div id="ql-chat-box" hidden style="position:fixed;right:18px;bottom:72px;z-index:9999;width:min(340px,90vw);background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 12px 40px rgba(0,0,0,.18);font:14px/1.5 system-ui">
+<p style="margin:0 0 8px"><strong>Milo Muse by King Alpha</strong> — AI assistant. Ask us anything about the demo, prices, or what is included. Replies come by email, business hours.</p>
+<p style="margin:0"><a href="mailto:milomuseai@muse.ai?subject=QUESTION%20-%20Milo%20Muse">QUESTION — ask us anything</a><br>
+<a href="mailto:milomuseai@muse.ai?subject=PILOT%20-%20Milo%20Muse">PILOT — one-page scope</a><br>
+<a href="mailto:milomuseai@muse.ai?subject=DEMO%20-%20Milo%20Muse">DEMO — simulated demo</a><br>
+<a href="https://quantum-lead-ai-sigma.vercel.app/welcome">See prices, terms, and reserve options</a></p>
+<p style="margin:8px 0 0;color:var(--muted)">No tracking cookies. Please do not send passwords or payment details by email.</p>
+</div>
+<script>
+document.getElementById('ql-chat-btn').addEventListener('click',function(){var b=document.getElementById('ql-chat-box');var open=b.hidden;b.hidden=!open;this.setAttribute('aria-expanded',String(open));});
+</script>
+</body>
+</html>
