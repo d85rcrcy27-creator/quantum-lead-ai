@@ -103,18 +103,18 @@
   var PILOT_CTA = [{ label: 'Reserve your Pilot — $750 deposit', href: PILOT_LINK }];
 
   function cta(text) {
-    bot(text + '\n\nReply PILOT for the one-page scope, DEMO for the simulated demo, or AGREED and reserve your start below. Submitting the deposit confirms your order and acceptance of the terms on the pricing page; the remaining $750 balance is due only after your acceptance test passes.',
+    bot(text + '\n\nsooo, reply PILOT for the one-page scope, DEMO for the simulated demo, or AGREED and reserve your start below, and submitting the deposit confirms your order and acceptance of the terms on the pricing page, with the remaining $750 balance due only after your acceptance test passes',
       CTA_CHIPS, PILOT_CTA);
   }
 
   function intakeDemo() {
     state.step = 'demo-done';
-    bot('Watch this — simulated example, exactly the flow we build:\n\n' +
-      '1. A lead lands from your website or email at 9:04 PM.\n' +
-      '2. Instant friendly follow-up goes out in your voice, with your name on it.\n' +
-      '3. The lead picks a booking slot — say tomorrow 10:00 AM ET.\n' +
-      '4. You wake up to a booked job, a tidy record, and zero chasing.\n\n' +
-      'Quote sitting quiet? Quote Rescue nudges it. Invoice aging? Invoice Rescue reminds politely until it clears. That is the whole trick: quick, witty, relentless follow-up — handled.',
+    bot('mm, watch this bit, it is a simulated example, exactly the flow we build...\n\n' +
+      '1. a lead lands from your website or email at 9:04 PM\n' +
+      '2. instant friendly follow-up goes out in your voice, with your name on it\n' +
+      '3. the lead picks a booking slot, say tomorrow 10:00 AM ET\n' +
+      '4. you wake up to a booked job, a tidy record, and zero chasing\n\n' +
+      'quote sitting quiet? Quote Rescue nudges it, invoice aging? Invoice Rescue reminds politely until it clears, and that is the whole trick really, quick and witty and relentless follow-up, handled',
       ['What does it cost?', 'PILOT', 'DEMO', 'AGREED']);
   }
 
@@ -124,7 +124,7 @@
     if (state.step === 'business') {
       state.business = raw.trim();
       state.step = 'need';
-      bot('Love it — ' + state.business + '. Speed wins jobs there; the first friendly reply usually takes the work.\n\nWhat eats your time most right now?',
+      bot('mm, love it, ' + state.business + ', speed wins jobs there, the first friendly reply usually takes the work...\n\nso what eats your time most right now?',
         ['Leads going quiet', 'Quotes need chasing', 'Invoices need chasing', 'Booking back-and-forth']);
       return;
     }
@@ -135,131 +135,131 @@
     }
 
     if (/\b(agreed|agree|reserve|sign me up|lets do it|let's do it|start)\b/.test(t)) {
-      cta('Excellent taste. Your Pilot is $1,500 total for one agreed workflow: $750 reserve deposit to start, remaining $750 only after your acceptance test passes. We build overnight where scope allows, so you wake up to progress.');
+      cta('wellll, excellent taste, your Pilot is $1,500 total for one agreed workflow, $750 reserve deposit to start, remaining $750 only after your acceptance test passes, and we build overnight where scope allows so you wake up to progress');
       return;
     }
     if (/\bpilot\b/.test(t)) {
-      cta('The Pilot: one workflow, built and tested with you, $1,500 fixed. $750 reserve deposit starts it, balance after your acceptance test passes. Perfect first job — small scope, real result, then we grow from there.');
+      cta('the Pilot, mm, one workflow built and tested with you, $1,500 fixed, $750 reserve deposit starts it, balance after your acceptance test passes, perfect first job really, small scope, real result, then we grow from there');
       return;
     }
     if (/\bdemo\b/.test(t)) {
-      bot('You are in one — this chat is the product showing off. The full simulated demo walks the whole flow with ratings and a comment box.',
+      bot('you are in one, heh, this chat is the product showing off, and the full simulated demo walks the whole flow with ratings and a comment box',
         CTA_CHIPS, [{ label: 'Open the simulated demo', href: '/demo-review' }]);
       return;
     }
     if (/(agency|wholesale|white.?label|partner|resell|location)/.test(t)) {
-      bot('Partner pricing: $750 setup + $150/mo per location, under your brand. You bring the clients, we build and maintain the follow-up engine, your margin stays yours. Reply AGREED and we will line up your first location.',
+      bot('partner pricing, nice and simple, $750 setup + $150/mo per location under your brand, you bring the clients, we build and maintain the follow-up engine, your margin stays yours, reply AGREED and we will line up your first location',
         CTA_CHIPS, [{ label: 'Partner pricing on the pricing page', href: '/welcome#services' }]);
       return;
     }
     if (/(integrat|crm|calendar|google|stripe|zapier|n8n|software|tools|system|website|form)/.test(t)) {
-      bot('We build inside your world: your website form and email, your calendar for booking slots, your own Stripe for customer payments, and a simple lead record so nothing gets lost. You keep your accounts and your data — we bring the follow-up engine and maintain it. Exact connections get confirmed in writing before work starts, so there are zero surprise plumbing bills.',
+      bot('we build inside your world, your website form and email, your calendar for booking slots, your own Stripe for customer payments, and a simple lead record so nothing gets lost, you keep your accounts and your data, we bring the follow-up engine and maintain it, and exact connections get confirmed in writing before work starts so there are zero surprise plumbing bills',
         CTA_CHIPS, PILOT_CTA);
       return;
     }
     if (/(price|cost|how much|pricing|fee|charge)/.test(t)) {
-      bot('Straight numbers, no mystery meat:\n\n' +
+      bot('straight numbers, no mystery meat...\n\n' +
         '• Pilot — $1,500 fixed, $750 reserve deposit, balance after acceptance\n' +
         '• Lead Follow-Up Audit — $297, credited toward a Pilot started within 14 days\n' +
         '• Core — $1,500 + $297/mo\n' +
         '• Plus — $2,500 + $497/mo\n' +
         '• Agency wholesale — $750 + $150/mo per location\n\n' +
-        'Monthly service starts after your acceptance test passes.',
+        'monthly service starts after your acceptance test passes, mm',
         CTA_CHIPS, PILOT_CTA);
       return;
     }
     if (/(audit|297)/.test(t)) {
-      bot('The Lead Follow-Up Audit is the friendly front door: $297 fixed, a one-page check of where your leads leak, credited toward a Pilot started within 14 days of delivery. Small ticket, sharp answers.',
+      bot('the Lead Follow-Up Audit is the friendly front door, $297 fixed, a one-page check of where your leads leak, credited toward a Pilot started within 14 days of delivery, small ticket, sharp answers',
         CTA_CHIPS, [{ label: 'See the Audit on the pricing page', href: '/welcome#services' }]);
       return;
     }
     if (/(core|plus|monthly|care plan|subscription)/.test(t)) {
-      bot('Core is $1,500 + $297/mo and Plus is $2,500 + $497/mo — bigger builds, monthly service keeping everything tuned after your acceptance test passes. Most folks start with the Pilot and upgrade once it is earning.',
+      bot('Core is $1,500 + $297/mo and Plus is $2,500 + $497/mo, bigger builds, monthly service keeping everything tuned after your acceptance test passes, most folks start with the Pilot and upgrade once it is earning',
         CTA_CHIPS, PILOT_CTA);
       return;
     }
     if (/(receptionist|phone|call|missed call|text.?back|voice)/.test(t)) {
-      bot('The AI receptionist with missed-call text-back is an add-on we build on your own phone account and number, quoted in writing with a deposit before the build. Imagine this chat, answering your phone with the same quick wit. Reply PILOT and mention receptionist — we will quote it properly.',
+      bot('the AI receptionist with missed-call text-back is an add-on we build on your own phone account and number, quoted in writing with a deposit before the build, imagine this chat answering your phone with the same quick wit, mm, reply PILOT and mention receptionist and we will quote it properly',
         CTA_CHIPS, PILOT_CTA);
       return;
     }
     if (/(quote|estimate|bid)/.test(t)) {
-      bot('Quote Rescue is my favorite party trick: every open quote gets polite, persistent follow-up until it turns into a yes or a clear answer. Simulated example: quote sent Monday, friendly nudge Wednesday, booked Friday. That flow fits inside a Pilot.',
+      bot('Quote Rescue is my favorite party trick, every open quote gets polite, persistent follow-up until it turns into a yes or a clear answer, simulated example, quote sent Monday, friendly nudge Wednesday, booked Friday, and that flow fits inside a Pilot',
         CTA_CHIPS, PILOT_CTA);
       return;
     }
     if (/(invoice|payment|paid|collect|billing)/.test(t)) {
-      bot('Invoice Rescue sends courteous reminders on a schedule you approve, with your payment link attached, so getting paid stops depending on your memory. Your customer payments always go through your own Stripe — we never hold your money.',
+      bot('Invoice Rescue sends courteous reminders on a schedule you approve, with your payment link attached, so getting paid stops depending on your memory, and your customer payments always go through your own Stripe, we never hold your money',
         CTA_CHIPS, PILOT_CTA);
       return;
     }
     if (/(book|schedule|appointment|calendar|call with|talk)/.test(t)) {
-      bot('Booking is built into the flow: leads pick from your real slots, confirmations go out instantly, reminders keep no-shows rare. Want a call with us first? The pricing page has a 30-day booking calendar.',
+      bot('booking is built into the flow, leads pick from your real slots, confirmations go out instantly, reminders keep no-shows rare, want a call with us first? the pricing page has a 30-day booking calendar',
         ['PILOT', 'DEMO', 'AGREED'], [{ label: 'Book a call', href: '/welcome#book' }]);
       return;
     }
     if (/(how long|timeline|fast|overnight|when|deliver|turnaround)/.test(t)) {
-      bot('We build overnight where scope allows — deposit and agreement in, progress by morning. A Pilot covers one agreed workflow end to end, and the balance lands only after your acceptance test passes. Quick is kind of our whole personality.',
+      bot('we build overnight where scope allows, deposit and agreement in, progress by morning, a Pilot covers one agreed workflow end to end, and the balance lands only after your acceptance test passes, quick is kind of our whole personality, heh',
         CTA_CHIPS, PILOT_CTA);
       return;
     }
     if (/(human|person|email|contact|real)/.test(t)) {
-      bot('I am Milo, an AI assistant by King Alpha — and yes, this chat is our actual product doing its thing. For anything detailed, email reaches the team and gets answered business hours.',
+      bot('mm, I am Milo, an AI assistant by King Alpha, and yes, this chat is our actual product doing its thing, for anything detailed, email reaches the team and gets answered business hours',
         CTA_CHIPS, [{ label: 'Email ' + EMAIL, href: 'mailto:' + EMAIL + '?subject=QUESTION%20-%20Milo%20Muse' }]);
       return;
     }
     if (/(scope|included|what do i get|what.*build|deliverable|workflow)/.test(t)) {
-      bot('A Pilot is one agreed workflow, end to end. Pick your fighter: lead intake with instant follow-up and booking, Quote Rescue chasing open estimates, or Invoice Rescue reminding on open invoices. Written scope, your acceptance test, balance only after it passes. Additions get quoted in writing with a deposit before extra work — tidy for everyone.',
+      bot('a Pilot is one agreed workflow, end to end, pick your fighter, lead intake with instant follow-up and booking, Quote Rescue chasing open estimates, or Invoice Rescue reminding on open invoices, written scope, your acceptance test, balance only after it passes, additions get quoted in writing with a deposit before extra work, tidy for everyone',
         CTA_CHIPS, PILOT_CTA);
       return;
     }
     if (/(deposit|balance|pay|payment terms|refund|acceptance)/.test(t)) {
-      bot('Terms, plain and friendly: the Pilot is $1,500 total. A $750 reserve deposit confirms your order and acceptance of the terms on the pricing page, and the remaining $750 is due only after your acceptance test passes. Monthly service on Core or Plus starts after that test too. You test it yourself before the balance — that is the deal, in writing.',
+      bot('terms, plain and friendly, the Pilot is $1,500 total, a $750 reserve deposit confirms your order and acceptance of the terms on the pricing page, and the remaining $750 is due only after your acceptance test passes, monthly service on Core or Plus starts after that test too, you test it yourself before the balance, that is the deal, in writing',
         CTA_CHIPS, PILOT_CTA);
       return;
     }
     if (/(guarantee|results|roi|revenue|works|proof|clients)/.test(t)) {
-      bot('Honest answer, zero confetti cannons: we show labeled simulated demos, a written scope, and your own acceptance test before the balance. Judge us on a Pilot — one job, real numbers from your business, reported plainly. That is stronger than any promise I could type at you.',
+      bot('honest answer, zero confetti cannons, we show labeled simulated demos, a written scope, and your own acceptance test before the balance, judge us on a Pilot, one job, real numbers from your business, reported plainly, that is stronger than any promise I could type at you',
         CTA_CHIPS, [{ label: 'See the simulated demo', href: '/demo-review' },
                     { label: 'Reserve your Pilot — $750 deposit', href: PILOT_LINK }]);
       return;
     }
     if (/(security|privacy|data|safe|access|password)/.test(t)) {
-      bot('Security first is house law here. Your accounts stay yours, customer payments run through your own Stripe, and access needed for the build gets confirmed in writing. This demo chat sets zero tracking cookies — I am charming, not nosy.',
+      bot('security first is house law here, your accounts stay yours, customer payments run through your own Stripe, and access needed for the build gets confirmed in writing, this demo chat sets zero tracking cookies, I am charming, not nosy, mm',
         CTA_CHIPS, PILOT_CTA);
       return;
     }
     if (/(cancel|contract|locked|commitment)/.test(t)) {
-      bot('Monthly service is month-to-month with 30 days notice, and you keep everything we built. We would rather earn the renewal than lock the door.',
+      bot('monthly service is month-to-month with 30 days notice, and you keep everything we built, we would rather earn the renewal than lock the door',
         CTA_CHIPS, PILOT_CTA);
       return;
     }
     if (/(where|located|remote|online|area)/.test(t)) {
-      bot('We work online with businesses across the US, Eastern Time friendly. Your leads get answered while you are on the tools, on a roof, or asleep — that part travels beautifully.',
+      bot('we work online with businesses across the US, Eastern Time friendly, your leads get answered while you are on the tools, on a roof, or asleep, that part travels beautifully',
         CTA_CHIPS, PILOT_CTA);
       return;
     }
     if (/(support|donate|tip|contribute)/.test(t)) {
-      bot('Kind of you. Support tiers run $25, $50, $75, $100, $500, $1,000, or another amount — voluntary, separate from ordering a service, and every bit fuels more builds like this chat.',
+      bot('kind of you, support tiers run $25, $50, $75, $100, $500, $1,000, or another amount, voluntary, separate from ordering a service, and every bit fuels more builds like this chat',
         CTA_CHIPS, [{ label: 'Support the work', href: '/welcome#support' }]);
       return;
     }
     if (/(thank|great|awesome|cool|nice|love)/.test(t)) {
-      bot('Flattery accepted and logged. Now imagine your leads getting this treatment at 9 PM on a Sunday. Reply PILOT and let us build yours.',
+      bot('mm, flattery accepted and logged, now imagine your leads getting this treatment at 9 PM on a Sunday, reply PILOT and let us build yours',
         CTA_CHIPS, PILOT_CTA);
       return;
     }
     if (/^\s*(hi|hello|hey|yo)\b/.test(t)) {
       state.step = 'business';
-      bot('Hey! Milo here — AI assistant by King Alpha, and yes, you are talking to the product. This chat is a live demo of the intake system we build for businesses.\n\nWhat kind of business are you running?',
+      bot('heyyy, Milo here, AI assistant by King Alpha, and yes, you are talking to the product, this chat is a live demo of the intake system we build for businesses...\n\nso, what kind of business are you running?',
         ['Home services', 'Agency', 'Professional services', 'Something else']);
       return;
     }
     state.saves = (state.saves || 0) + 1;
     var saves = [
-      'You have stumped the demo brain — respect. That one deserves a proper answer from the team, so email it over and we reply business hours. Meanwhile I remain undefeated on prices, pilots, and follow-up.',
-      'Excellent curveball. My demo script bows gracefully and hands this to the team by email — answered business hours, with your question attached. Quick follow-up is literally our product, so expect it.',
-      'That is above my demo pay grade, and I say that with love. Send it by email and a thorough answer comes back business hours. The Pilot, prices, and booking are still right here, behaving themselves.'
+      'mm, you have stumped the demo brain, respect, that one deserves a proper answer from the team so email it over and we reply business hours, meanwhile I remain undefeated on prices, pilots, and follow-up',
+      'wellll, excellent curveball, my demo script bows gracefully and hands this to the team by email, answered business hours with your question attached, quick follow-up is literally our product so expect it',
+      'that is above my demo pay grade, and I say that with love, send it by email and a thorough answer comes back business hours, the Pilot, prices, and booking are still right here, behaving themselves'
     ];
     bot(saves[(state.saves - 1) % saves.length],
       CTA_CHIPS,
@@ -288,7 +288,7 @@
     if (!box.hidden && !started) {
       started = true;
       state.step = 'business';
-      bot('Hey! Milo here — AI assistant by King Alpha, and yes, you are talking to the product. This chat is a live demo of the intake system we build: quick answers, friendly follow-up, bookings handled.\n\nWhat kind of business are you running?',
+      bot('heyyy, Milo here, AI assistant by King Alpha, and yes, you are talking to the product, this chat is a live demo of the intake system we build, quick answers, friendly follow-up, bookings handled...\n\nso, what kind of business are you running?',
         ['Home services', 'Agency', 'Professional services', 'Something else']);
     }
     if (!box.hidden) input.focus();
