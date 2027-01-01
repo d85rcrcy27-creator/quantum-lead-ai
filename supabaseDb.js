@@ -176,12 +176,12 @@ const EDGE_FUNCTIONS = {
   verifyCheckoutSession: { slug: "stripe-checkout", action: "verify" },
   stripeDiagnostics: { slug: "stripe-checkout", action: "diagnostics" },
   createStrikeInvoice: { slug: "strike-invoice" },
+  syncStripeWallet: "sync-stripe-wallet",
 };
 
 // Backend functions not yet ported off Base44/Deno. Fail loudly instead
 // of faking success, so payment state is never silently wrong.
 const UNPORTED_FUNCTIONS = new Set([
-  "syncStripeWallet",
   "reconcileLegacyPayments",
   "negotiateProposal",
   "proposalAccept",
