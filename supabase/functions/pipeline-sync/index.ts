@@ -11,7 +11,7 @@ Deno.serve(async(req)=>{
   const url=Deno.env.get("SUPABASE_URL")!;
   const db=createClient(url,Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,{auth:{persistSession:false}});
   const auth=req.headers.get("Authorization")??"";
-  const token=auth.replace(/^Bearer\\s+/i,"");
+  const token=auth.replace(/^Bearer\s+/i,"");
   // Scheduled runs may use the service-role key as bearer; interactive runs use a user JWT.
   const isService = token===Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
   let callerId: string | null = null;
