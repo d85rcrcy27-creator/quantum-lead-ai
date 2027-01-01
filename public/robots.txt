@@ -3,6 +3,7 @@ Allow: /welcome
 Allow: /offer
 Allow: /pricing
 Allow: /demo-review
+Disallow: /dashboard
 Disallow: /assets
 Disallow: /login
 Disallow: /register

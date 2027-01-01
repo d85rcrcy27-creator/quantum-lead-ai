@@ -4,7 +4,7 @@ import { LayoutDashboard, Briefcase, Vault as VaultIcon, Settings as SettingsIco
 import { cn } from "@/lib/utils";
 
 const TABS = [
-  { to: "/", label: "Dashboard", icon: LayoutDashboard },
+  { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { to: "/engagements", label: "Engagements", icon: Briefcase },
   { to: "/vault", label: "Vault", icon: VaultIcon },
   { to: "/concierge", label: "Concierge", icon: Sparkles },
@@ -22,7 +22,7 @@ export default function BottomNav() {
           <NavLink
             key={to}
             to={to}
-            end={to === "/"}
+            end={to === "/dashboard"}
             className={({ isActive }) =>
               cn(
                 "flex flex-col items-center justify-center gap-0.5 min-h-11 min-w-11 px-4 rounded-lg text-xs transition-colors select-none",

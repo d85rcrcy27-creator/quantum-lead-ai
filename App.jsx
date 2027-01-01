@@ -69,9 +69,10 @@ const AuthenticatedApp = () => {
       <Route path="/payment-success" element={<PaymentSuccess />} />
       <Route path="/payment-cancelled" element={<PaymentCancelled />} />
       <Route path="/proposal-accept" element={<ProposalAccept />} />
+      <Route path="/" element={<CustomerHome />} />
       <Route element={<ProtectedRoute unauthenticatedElement={<Navigate to="/login" replace />} />}>
         <Route element={<AgencyLayout />}>
-          <Route path="/" element={<Dashboard />} />
+          <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/engagements" element={<Engagements />} />
           <Route path="/vault" element={<Vault />} />
           <Route path="/assets" element={<Assets />} />
@@ -83,6 +84,13 @@ const AuthenticatedApp = () => {
       <Route path="*" element={<PageNotFound />} />
     </Routes>
   );
+};
+
+// Customer root: the static offer page. Internal dashboard lives at
+// /dashboard behind the owner/admin gate, out of customer view.
+const CustomerHome = () => {
+  useEffect(() => { window.location.replace('/welcome'); }, []);
+  return null;
 };
 
 function App() {
