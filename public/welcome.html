@@ -52,13 +52,20 @@
   .sticky a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:6px 10px;border-radius:999px}.sticky a:first-child{background:#fff;color:#111}
   section[id],article[id]{scroll-margin-top:24px} html{scroll-behavior:smooth}
   @media (max-width:640px){#ql-chat-btn{bottom:92px !important;right:12px !important}#ql-chat-box{bottom:146px !important;right:12px !important}.sticky{max-width:calc(100vw - 24px);padding:6px 8px}.sticky a{font-size:13px;padding:5px 8px}nav a{margin-left:10px;display:inline-block;margin-bottom:6px}.hero{padding:36px 0 28px}}
+
+  .excal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:12px;margin-top:18px}
+  .exday{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff}
+  .exday h3{font-size:15px;margin:0 0 10px}
+  .exev{border-left:3px solid var(--ink);padding:6px 0 6px 10px;margin:8px 0;font-size:14px;line-height:1.45}
+  .exev b{display:block;font-size:13px;color:var(--mut)}
+  .exbadge{display:inline-block;border:1px solid var(--ink);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
   details{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0;background:#fff} summary{font-weight:700;cursor:pointer}
 </style>
 </head>
 <body>
 <header><div class="wrap">
   <div class="brand">Milo Muse by King Alpha<small>Lead response &amp; intake, done for you</small></div>
-  <nav><a href="#services">Services &amp; prices</a><a href="#audit">Audit $297</a><a href="#partners">Partners</a><a href="#support">Support</a><a href="#book">Book a call</a><a href="#faq">FAQ</a><a href="mailto:milomuseai@muse.ai?subject=PILOT%20-%20Milo%20Muse">Email us</a><a href="/login">Client login</a></nav>
+  <nav><a href="#example-calendar">Example calendar</a><a href="#services">Services &amp; prices</a><a href="#audit">Audit $297</a><a href="#partners">Partners</a><a href="#support">Support</a><a href="#book">Book a call</a><a href="#faq">FAQ</a><a href="mailto:milomuseai@muse.ai?subject=PILOT%20-%20Milo%20Muse">Email us</a><a href="/login">Client login</a></nav>
 </div></header>
 
 <main>
@@ -80,6 +87,36 @@
   </div>
   <p class="fine">We're taking on three businesses first. Demos are simulated with test data and labeled as such. Judge it on a Pilot — try it on one job first — with a test you run yourself. No tracking cookies on this page.</p>
 </div>
+
+
+<section class="soft" id="example-calendar" aria-labelledby="example-calendar-heading"><div class="wrap">
+  <p><span class="exbadge">Example — simulated</span></p>
+  <h2 id="example-calendar-heading">Example calendar: one sample week</h2>
+  <p>This is a <strong>labeled example with sample entries</strong> to show how a week can look once your follow-up system is in place. These are not real bookings, real customers, or promised results — your calendar, wording, and timing are set up around your business and confirmed in writing.</p>
+  <div class="excal">
+    <div class="exday"><h3>Monday</h3>
+      <div class="exev"><b>9:04 AM · Lead in</b>Sample web-form lead arrives and is logged with a clear summary to your inbox.</div>
+      <div class="exev"><b>9:05 AM · Instant follow-up</b>Sample acknowledgment email goes to the prospect with your booking link.</div>
+    </div>
+    <div class="exday"><h3>Tuesday</h3>
+      <div class="exev"><b>Booking slots</b>Sample open slots shown to the prospect: 10:00 AM, 1:30 PM, 4:00 PM.</div>
+      <div class="exev"><b>Reminder</b>Sample confirmation reminder before the chosen slot.</div>
+    </div>
+    <div class="exday"><h3>Wednesday</h3>
+      <div class="exev"><b>Quote chase</b>Sample polite follow-up on an open quote, with replies routed back to you.</div>
+      <div class="exev"><b>Lead in</b>Sample after-hours lead is acknowledged and queued for your morning review.</div>
+    </div>
+    <div class="exday"><h3>Thursday</h3>
+      <div class="exev"><b>Booking slots</b>Sample open slots: 9:30 AM, 12:00 PM, 3:30 PM.</div>
+      <div class="exev"><b>Invoice reminder</b>Sample polite reminder on an open invoice with your payment link.</div>
+    </div>
+    <div class="exday"><h3>Friday</h3>
+      <div class="exev"><b>Review request</b>Sample thank-you email after a completed job, asking for a review.</div>
+      <div class="exev"><b>Week summary</b>Sample counts of leads, follow-ups, and replies for your review.</div>
+    </div>
+  </div>
+  <p class="fine">Example only — simulated sample week. No real bookings or results are shown or implied. See the <a href="/demo-review">labeled simulated demo</a> for the step-by-step flow.</p>
+</div></section>
 
 <section id="services"><div class="wrap">
   <h2>Services &amp; prices</h2>
