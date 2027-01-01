@@ -92,9 +92,23 @@ async function settleStripeSession(db: any, session: any, eventId: string) {
   return { settled: true, engagement_id: engagementId, leg, amount };
 }
 
+async function requireAdmin(req: Request, db: any) {
+  const auth = req.headers.get("Authorization") ?? "";
+  const token = auth.replace(/^Bearer\\s+/i, "");
+  if (!token) return json({ error: "unauthorized" }, 401);
+  if (token === Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")) return null;
+
+  const { data, error } = await db.auth.getUser(token);
+  if (error || !data.user) return json({ error: "unauthorized" }, 401);
+  const { data: profile, error: profileError } = await db.from("profiles").select("role").eq("id", data.user.id).maybeSingle();
+  if (profileError) return json({ error: "authorization_check_failed" }, 500);
+  if (profile?.role !== "admin") return json({ error: "forbidden" }, 403);
+  return null;
+}
+
 async function requireOwner(req: Request, db: any, engagementId: string, leg: Leg) {
   const auth = req.headers.get("Authorization") ?? "";
-  const token = auth.replace(/^Bearer\s+/i, "");
+  const token = auth.replace(/^Bearer\\s+/i, "");
   if (!token) return { error: json({ error: "unauthorized" }, 401) };
   // Autopilot service-role: allowed ONLY post-acceptance (re-checked here).
   if (token === Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")) {
@@ -124,7 +138,7 @@ Deno.serve(async (req: Request) => {
   if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405);
 
   const stripeKey = Deno.env.get("STRIPE_SECRET_KEY") || Deno.env.get("STRIPE_API_KEY");
-  const appUrl = (Deno.env.get("APP_URL") ?? "https://quantum-lead-ai-sigma.vercel.app").replace(/\/$/, "");
+  const appUrl = (Deno.env.get("APP_URL") ?? "https://quantum-lead-ai-sigma.vercel.app").replace(/\\/$/, "");
 
   let body: any;
   try { body = await req.json(); } catch { return json({ error: "invalid_json" }, 400); }
@@ -132,6 +146,8 @@ Deno.serve(async (req: Request) => {
   const db = admin();
 
   if (action === "diagnostics") {
+    const authorizationError = await requireAdmin(req, db);
+    if (authorizationError) return authorizationError;
     if (!stripeKey) return json({ error: "stripe_not_configured", missing_secrets: ["STRIPE_SECRET_KEY or STRIPE_API_KEY"] }, 503);
     const acct = await stripe("/v1/account", stripeKey);
     if (!acct.ok) return json({ error: "stripe_account_lookup_failed", status: acct.status }, 502);

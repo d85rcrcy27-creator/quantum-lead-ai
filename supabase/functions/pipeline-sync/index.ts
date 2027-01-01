@@ -11,16 +11,19 @@ Deno.serve(async(req)=>{
   const url=Deno.env.get("SUPABASE_URL")!;
   const db=createClient(url,Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,{auth:{persistSession:false}});
   const auth=req.headers.get("Authorization")??"";
-  const token=auth.replace(/^Bearer\s+/i,"");
+  const token=auth.replace(/^Bearer\\s+/i,"");
   // Scheduled runs may use the service-role key as bearer; interactive runs use a user JWT.
   const isService = token===Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  let callerId: string | null = null;
   if(!isService){
     const {data,error}=await db.auth.getUser(token);
     if(error||!data.user)return json({error:"unauthorized"},401);
+    callerId=data.user.id;
   }
   let body:any; try{body=await req.json();}catch{return json({error:"invalid_json"},400);}
   const action=String(body?.action??"report");
   if(action==="sync"){
+    if(!isService)return json({error:"forbidden"},403);
     const {data,error}=await db.rpc("sync_opportunity_engagements",{p_include_priced_discovered:body?.include_priced_discovered!==false});
     if(error)return json({error:"sync_failed",detail:error.message},500);
     const summary={created:0,existing:0};
@@ -29,6 +32,11 @@ Deno.serve(async(req)=>{
     return json({ok:true,...summary,report});
   }
   if(action==="report"){
+    if(!isService){
+      const {data:profile,error:profileError}=await db.from("profiles").select("role").eq("id",callerId).maybeSingle();
+      if(profileError)return json({error:"authorization_check_failed"},500);
+      if(profile?.role!=="admin")return json({error:"forbidden"},403);
+    }
     const {data,error}=await db.rpc("opportunity_pipeline_report");
     if(error)return json({error:"report_failed",detail:error.message},500);
     const {data:rows}=await db.from("opportunity_payment_dashboard").select("*").order("estimated_value",{ascending:false,nullsFirst:false}).limit(100);
