@@ -94,7 +94,7 @@ async function settleStripeSession(db: any, session: any, eventId: string) {
 
 async function requireAdmin(req: Request, db: any) {
   const auth = req.headers.get("Authorization") ?? "";
-  const token = auth.replace(/^Bearer\\s+/i, "");
+  const token = auth.replace(/^Bearer\s+/i, "");
   if (!token) return json({ error: "unauthorized" }, 401);
   if (token === Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")) return null;
 
@@ -108,7 +108,7 @@ async function requireAdmin(req: Request, db: any) {
 
 async function requireOwner(req: Request, db: any, engagementId: string, leg: Leg) {
   const auth = req.headers.get("Authorization") ?? "";
-  const token = auth.replace(/^Bearer\\s+/i, "");
+  const token = auth.replace(/^Bearer\s+/i, "");
   if (!token) return { error: json({ error: "unauthorized" }, 401) };
   // Autopilot service-role: allowed ONLY post-acceptance (re-checked here).
   if (token === Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")) {
@@ -138,7 +138,7 @@ Deno.serve(async (req: Request) => {
   if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405);
 
   const stripeKey = Deno.env.get("STRIPE_SECRET_KEY") || Deno.env.get("STRIPE_API_KEY");
-  const appUrl = (Deno.env.get("APP_URL") ?? "https://quantum-lead-ai-sigma.vercel.app").replace(/\\/$/, "");
+  const appUrl = (Deno.env.get("APP_URL") ?? "https://quantum-lead-ai-sigma.vercel.app").replace(/\/$/, "");
 
   let body: any;
   try { body = await req.json(); } catch { return json({ error: "invalid_json" }, 400); }
