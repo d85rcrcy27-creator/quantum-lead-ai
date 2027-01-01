@@ -1,0 +1,254 @@
+/* Milo Muse demo chatbot — click-to-open, no cookies, no tracking, no auto pop-up.
+   A live demo of the intake system Milo Muse by King Alpha builds for clients. */
+(function () {
+  'use strict';
+  var PILOT_LINK = 'https://buy.stripe.com/aFa8wRa9g7a9ethg4Xgfu0m';
+  var EMAIL = 'milomuseai@muse.ai';
+
+  var style = document.createElement('style');
+  style.textContent =
+    '#milo-chat-btn{position:fixed;right:18px;bottom:18px;z-index:9999;border:0;border-radius:999px;padding:12px 18px;background:#14532d;color:#fff;cursor:pointer;font:600 14px system-ui;box-shadow:0 8px 24px rgba(0,0,0,.22)}' +
+    '#milo-chat-box{position:fixed;right:18px;bottom:72px;z-index:9999;width:min(360px,92vw);background:#fff;color:#111;border:1px solid #ddd;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.2);font:14px/1.5 system-ui;display:flex;flex-direction:column;overflow:hidden}' +
+    '#milo-chat-box[hidden]{display:none}' +
+    '#milo-chat-head{background:#14532d;color:#fff;padding:12px 16px}' +
+    '#milo-chat-head strong{display:block;font-size:15px}' +
+    '#milo-chat-head span{font-size:12px;opacity:.85}' +
+    '#milo-chat-log{padding:14px;overflow-y:auto;max-height:min(46vh,420px);display:flex;flex-direction:column;gap:10px;background:#f7f7f5}' +
+    '.milo-msg{max-width:86%;padding:9px 12px;border-radius:14px;white-space:pre-line}' +
+    '.milo-msg.bot{background:#fff;border:1px solid #e3e3e0;align-self:flex-start;border-bottom-left-radius:4px}' +
+    '.milo-msg.you{background:#14532d;color:#fff;align-self:flex-end;border-bottom-right-radius:4px}' +
+    '.milo-msg a{color:#14532d;font-weight:600}' +
+    '.milo-msg.you a{color:#fff}' +
+    '#milo-chat-chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px;background:#f7f7f5}' +
+    '.milo-chip{border:1px solid #14532d;color:#14532d;background:#fff;border-radius:999px;padding:5px 11px;font:600 12.5px system-ui;cursor:pointer}' +
+    '.milo-chip:hover{background:#e8f3ec}' +
+    '#milo-chat-form{display:flex;gap:8px;padding:10px 12px;border-top:1px solid #e3e3e0;background:#fff}' +
+    '#milo-chat-input{flex:1;border:1px solid #ccc;border-radius:999px;padding:9px 13px;font:14px system-ui;min-width:0}' +
+    '#milo-chat-send{border:0;border-radius:999px;padding:9px 15px;background:#14532d;color:#fff;font:600 14px system-ui;cursor:pointer}' +
+    '#milo-chat-foot{padding:0 14px 10px;font-size:11.5px;color:#777;background:#fff}' +
+    '@media (max-width:640px){#milo-chat-btn{bottom:92px;right:12px}#milo-chat-box{bottom:146px;right:12px}}';
+  document.head.appendChild(style);
+
+  var btn = document.createElement('button');
+  btn.id = 'milo-chat-btn';
+  btn.type = 'button';
+  btn.textContent = 'Chat with Milo';
+  btn.setAttribute('aria-label', 'Chat with Milo Muse, AI assistant');
+  btn.setAttribute('aria-expanded', 'false');
+  btn.setAttribute('aria-controls', 'milo-chat-box');
+
+  var box = document.createElement('div');
+  box.id = 'milo-chat-box';
+  box.hidden = true;
+  box.setAttribute('role', 'dialog');
+  box.setAttribute('aria-label', 'Chat with Milo Muse, AI assistant');
+  box.innerHTML =
+    '<div id="milo-chat-head"><strong>Milo Muse by King Alpha</strong>' +
+    '<span>AI assistant · live demo of the intake system we build</span></div>' +
+    '<div id="milo-chat-log" aria-live="polite"></div>' +
+    '<div id="milo-chat-chips"></div>' +
+    '<form id="milo-chat-form"><input id="milo-chat-input" type="text" autocomplete="off" ' +
+    'placeholder="Ask about prices, pilots, demos…" aria-label="Type your message" />' +
+    '<button id="milo-chat-send" type="submit">Send</button></form>' +
+    '<div id="milo-chat-foot">Demo chat — examples are simulated. ' +
+    'Prefer email? <a href="mailto:' + EMAIL + '">' + EMAIL + '</a> · ' +
+    '<a href="/welcome#support">Support the work</a></div>';
+
+  document.body.appendChild(btn);
+  document.body.appendChild(box);
+
+  var log = box.querySelector('#milo-chat-log');
+  var chipsEl = box.querySelector('#milo-chat-chips');
+  var form = box.querySelector('#milo-chat-form');
+  var input = box.querySelector('#milo-chat-input');
+  var started = false;
+  var state = { step: 'start', business: '', need: '' };
+
+  function addMsg(text, who, links) {
+    var div = document.createElement('div');
+    div.className = 'milo-msg ' + who;
+    div.appendChild(document.createTextNode(text));
+    (links || []).forEach(function (l) {
+      div.appendChild(document.createElement('br'));
+      var a = document.createElement('a');
+      a.href = l.href;
+      a.textContent = l.label;
+      if (l.href.indexOf('http') === 0) { a.target = '_blank'; a.rel = 'noopener'; }
+      div.appendChild(a);
+    });
+    log.appendChild(div);
+    log.scrollTop = log.scrollHeight;
+  }
+
+  function setChips(labels) {
+    chipsEl.innerHTML = '';
+    labels.forEach(function (label) {
+      var c = document.createElement('button');
+      c.type = 'button';
+      c.className = 'milo-chip';
+      c.textContent = label;
+      c.addEventListener('click', function () { handle(label); });
+      chipsEl.appendChild(c);
+    });
+  }
+
+  function bot(text, chips, links) {
+    setTimeout(function () {
+      addMsg(text, 'bot', links);
+      setChips(chips || []);
+    }, 350);
+  }
+
+  var CTA_CHIPS = ['PILOT', 'DEMO', 'AGREED', 'See prices'];
+  var PILOT_CTA = [{ label: 'Reserve your Pilot — $750 deposit', href: PILOT_LINK }];
+
+  function cta(text) {
+    bot(text + '\n\nReply PILOT for the one-page scope, DEMO for the simulated demo, or AGREED and reserve your start below. Submitting the deposit confirms your order and acceptance of the terms on the pricing page; the remaining $750 balance is due only after your acceptance test passes.',
+      CTA_CHIPS, PILOT_CTA);
+  }
+
+  function intakeDemo() {
+    state.step = 'demo-done';
+    bot('Watch this — simulated example, exactly the flow we build:\n\n' +
+      '1. A lead lands from your website or email at 9:04 PM.\n' +
+      '2. Instant friendly follow-up goes out in your voice, with your name on it.\n' +
+      '3. The lead picks a booking slot — say tomorrow 10:00 AM ET.\n' +
+      '4. You wake up to a booked job, a tidy record, and zero chasing.\n\n' +
+      'Quote sitting quiet? Quote Rescue nudges it. Invoice aging? Invoice Rescue reminds politely until it clears. That is the whole trick: quick, witty, relentless follow-up — handled.',
+      ['What does it cost?', 'PILOT', 'DEMO', 'AGREED']);
+  }
+
+  function reply(raw) {
+    var t = ' ' + raw.toLowerCase().trim() + ' ';
+
+    if (state.step === 'business') {
+      state.business = raw.trim();
+      state.step = 'need';
+      bot('Love it — ' + state.business + '. Speed wins jobs there; the first friendly reply usually takes the work.\n\nWhat eats your time most right now?',
+        ['Leads going quiet', 'Quotes need chasing', 'Invoices need chasing', 'Booking back-and-forth']);
+      return;
+    }
+    if (state.step === 'need') {
+      state.need = raw.trim();
+      intakeDemo();
+      return;
+    }
+
+    if (/\b(agreed|agree|reserve|sign me up|lets do it|let's do it|start)\b/.test(t)) {
+      cta('Excellent taste. Your Pilot is $1,500 total for one agreed workflow: $750 reserve deposit to start, remaining $750 only after your acceptance test passes. We build overnight where scope allows, so you wake up to progress.');
+      return;
+    }
+    if (/\bpilot\b/.test(t)) {
+      cta('The Pilot: one workflow, built and tested with you, $1,500 fixed. $750 reserve deposit starts it, balance after your acceptance test passes. Perfect first job — small scope, real result, then we grow from there.');
+      return;
+    }
+    if (/\bdemo\b/.test(t)) {
+      bot('You are in one — this chat is the product showing off. The full simulated demo walks the whole flow with ratings and a comment box.',
+        CTA_CHIPS, [{ label: 'Open the simulated demo', href: '/demo-review' }]);
+      return;
+    }
+    if (/(price|cost|how much|pricing|fee|charge)/.test(t)) {
+      bot('Straight numbers, no mystery meat:\n\n' +
+        '• Pilot — $1,500 fixed, $750 reserve deposit, balance after acceptance\n' +
+        '• Lead Follow-Up Audit — $297, credited toward a Pilot started within 14 days\n' +
+        '• Core — $1,500 + $297/mo\n' +
+        '• Plus — $2,500 + $497/mo\n' +
+        '• Agency wholesale — $750 + $150/mo per location\n\n' +
+        'Monthly service starts after your acceptance test passes.',
+        CTA_CHIPS, PILOT_CTA);
+      return;
+    }
+    if (/(audit|297)/.test(t)) {
+      bot('The Lead Follow-Up Audit is the friendly front door: $297 fixed, a one-page check of where your leads leak, credited toward a Pilot started within 14 days of delivery. Small ticket, sharp answers.',
+        CTA_CHIPS, [{ label: 'See the Audit on the pricing page', href: '/welcome#services' }]);
+      return;
+    }
+    if (/(core|plus|monthly|care plan|subscription)/.test(t)) {
+      bot('Core is $1,500 + $297/mo and Plus is $2,500 + $497/mo — bigger builds, monthly service keeping everything tuned after your acceptance test passes. Most folks start with the Pilot and upgrade once it is earning.',
+        CTA_CHIPS, PILOT_CTA);
+      return;
+    }
+    if (/(agency|wholesale|white.?label|partner|resell|location)/.test(t)) {
+      bot('Partner pricing: $750 setup + $150/mo per location, under your brand. You bring the clients, we build and maintain the follow-up engine, your margin stays yours. Reply AGREED and we will line up your first location.',
+        CTA_CHIPS, [{ label: 'Partner pricing on the pricing page', href: '/welcome#services' }]);
+      return;
+    }
+    if (/(receptionist|phone|call|missed call|text.?back|voice)/.test(t)) {
+      bot('The AI receptionist with missed-call text-back is an add-on we build on your own phone account and number, quoted in writing with a deposit before the build. Imagine this chat, answering your phone with the same quick wit. Reply PILOT and mention receptionist — we will quote it properly.',
+        CTA_CHIPS, PILOT_CTA);
+      return;
+    }
+    if (/(quote|estimate|bid)/.test(t)) {
+      bot('Quote Rescue is my favorite party trick: every open quote gets polite, persistent follow-up until it turns into a yes or a clear answer. Simulated example: quote sent Monday, friendly nudge Wednesday, booked Friday. That flow fits inside a Pilot.',
+        CTA_CHIPS, PILOT_CTA);
+      return;
+    }
+    if (/(invoice|payment|paid|collect|billing)/.test(t)) {
+      bot('Invoice Rescue sends courteous reminders on a schedule you approve, with your payment link attached, so getting paid stops depending on your memory. Your customer payments always go through your own Stripe — we never hold your money.',
+        CTA_CHIPS, PILOT_CTA);
+      return;
+    }
+    if (/(book|schedule|appointment|calendar|call with|talk)/.test(t)) {
+      bot('Booking is built into the flow: leads pick from your real slots, confirmations go out instantly, reminders keep no-shows rare. Want a call with us first? The pricing page has a 30-day booking calendar.',
+        ['PILOT', 'DEMO', 'AGREED'], [{ label: 'Book a call', href: '/welcome#book' }]);
+      return;
+    }
+    if (/(how long|timeline|fast|overnight|when|deliver|turnaround)/.test(t)) {
+      bot('We build overnight where scope allows — deposit and agreement in, progress by morning. A Pilot covers one agreed workflow end to end, and the balance lands only after your acceptance test passes. Quick is kind of our whole personality.',
+        CTA_CHIPS, PILOT_CTA);
+      return;
+    }
+    if (/(human|person|email|contact|real)/.test(t)) {
+      bot('I am Milo, an AI assistant by King Alpha — and yes, this chat is our actual product doing its thing. For anything detailed, email reaches the team and gets answered business hours.',
+        CTA_CHIPS, [{ label: 'Email ' + EMAIL, href: 'mailto:' + EMAIL + '?subject=QUESTION%20-%20Milo%20Muse' }]);
+      return;
+    }
+    if (/(support|donate|tip|contribute)/.test(t)) {
+      bot('Kind of you. Support tiers from $25 keep the work growing — voluntary, and separate from ordering a service.',
+        CTA_CHIPS, [{ label: 'Support the work', href: '/welcome#support' }]);
+      return;
+    }
+    if (/(thank|great|awesome|cool|nice|love)/.test(t)) {
+      bot('Flattery accepted and logged. Now imagine your leads getting this treatment at 9 PM on a Sunday. Reply PILOT and let us build yours.',
+        CTA_CHIPS, PILOT_CTA);
+      return;
+    }
+    if (/^\s*(hi|hello|hey|yo)\b/.test(t)) {
+      state.step = 'business';
+      bot('Hey! Milo here — AI assistant by King Alpha, and yes, you are talking to the product. This chat is a live demo of the intake system we build for businesses.\n\nWhat kind of business are you running?',
+        ['Home services', 'Agency', 'Professional services', 'Something else']);
+      return;
+    }
+    bot('Great question — that one deserves a proper answer from the team rather than my demo brain. Email it over and we reply business hours. Meanwhile, prices and the Pilot are right here whenever you are ready.',
+      CTA_CHIPS,
+      [{ label: 'Email your question', href: 'mailto:' + EMAIL + '?subject=QUESTION%20-%20Milo%20Muse&body=' + encodeURIComponent(raw.trim()) },
+       { label: 'Reserve your Pilot — $750 deposit', href: PILOT_LINK }]);
+  }
+
+  function handle(text) {
+    var clean = (text || '').trim();
+    if (!clean) return;
+    addMsg(clean, 'you');
+    setChips([]);
+    reply(clean);
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = input.value;
+    input.value = '';
+    handle(v);
+  });
+
+  btn.addEventListener('click', function () {
+    box.hidden = !box.hidden;
+    btn.setAttribute('aria-expanded', String(!box.hidden));
+    if (!box.hidden && !started) {
+      started = true;
+      state.step = 'business';
+      bot('Hey! Milo here — AI assistant by King Alpha, and yes, you are talking to the product. This chat is a live demo of the intake system we build: quick answers, friendly follow-up, bookings handled.\n\nWhat kind of business are you running?',
+        ['Home services', 'Agency', 'Professional services', 'Something else']);
+    }
+    if (!box.hidden) input.focus();
+  });
+})();
