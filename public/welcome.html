@@ -51,7 +51,7 @@
   .sticky{position:fixed;left:12px;bottom:12px;z-index:9998;background:#111;color:#fff;border-radius:999px;padding:8px 10px;box-shadow:0 10px 30px rgba(0,0,0,.25);display:flex;gap:6px;flex-wrap:wrap;max-width:calc(100vw - 110px)}
   .sticky a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:6px 10px;border-radius:999px}.sticky a:first-child{background:#fff;color:#111}
   section[id],article[id]{scroll-margin-top:24px} html{scroll-behavior:smooth}
-  @media (max-width:640px){#ql-chat-btn{bottom:92px !important;right:12px !important}#ql-chat-box{bottom:146px !important;right:12px !important}.sticky{max-width:calc(100vw - 24px);padding:6px 8px}.sticky a{font-size:13px;padding:5px 8px}nav a{margin-left:10px;display:inline-block;margin-bottom:6px}.hero{padding:36px 0 28px}}
+  @media (max-width:640px){.sticky{max-width:calc(100vw - 24px);padding:6px 8px}.sticky a{font-size:13px;padding:5px 8px}nav a{margin-left:10px;display:inline-block;margin-bottom:6px}.hero{padding:36px 0 28px}}
 
   .excal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:12px;margin-top:18px}
   .exday{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff}
@@ -393,24 +393,7 @@
 </div></footer>
 
 <div class="sticky" aria-label="Quick actions"><a href="https://buy.stripe.com/aFa8wRa9g7a9ethg4Xgfu0m">Reserve Pilot — $750 deposit</a><a href="#book">Book call</a><a href="mailto:milomuseai@muse.ai?subject=PILOT%20-%20Milo%20Muse">Email PILOT</a></div>
-<!-- Milo Muse inbound chat: click-to-open, no cookies, no tracking, no auto pop-up -->
-<button id="ql-chat-btn" type="button" aria-label="Chat with Milo Muse" aria-expanded="false" aria-controls="ql-chat-box" style="position:fixed;right:18px;bottom:18px;z-index:9999;border:0;border-radius:999px;padding:12px 18px;background:#111;color:#fff;cursor:pointer;font:600 14px system-ui">Chat</button>
-<div id="ql-chat-box" hidden role="dialog" aria-label="Chat with Milo Muse" style="position:fixed;right:18px;bottom:72px;z-index:9999;width:min(340px,90vw);background:#fff;color:#111;border:1px solid #ddd;border-radius:16px;padding:16px;box-shadow:0 12px 40px rgba(0,0,0,.18);font:14px/1.5 system-ui">
-  <strong>Milo Muse</strong> <span style="color:#666">(AI assistant)</span><br /><span style="color:#666">King Alpha</span>
-  <p>Hi — questions about a Pilot (try it on one job first)? Reply by email, we answer business hours.</p>
-  <p><a href="https://buy.stripe.com/aFa8wRa9g7a9ethg4Xgfu0m"><strong>Reserve your Pilot — $750 deposit</strong></a><br />
-  <span style="color:#666;font-size:12px">Pilot $1,500 total. If the terms on the pricing page work for you, submitting the deposit confirms your order and acceptance of those terms. The remaining balance is due only after your test passes.</span><br />
-  <a href="/welcome">See prices</a><br />
-  <a href="mailto:milomuseai@muse.ai?subject=PILOT%20-%20Milo%20Muse">PILOT — one-page summary</a><br />
-  <a href="mailto:milomuseai@muse.ai?subject=DEMO%20-%20Milo%20Muse">DEMO — simulated demo</a></p>
-  <p style="color:#666;font-size:12px">No tracking cookies. Emailing us shares your address/message so we can reply.</p>
-</div>
 <script>
-  var qlBtn=document.getElementById('ql-chat-btn'); if(qlBtn) qlBtn.addEventListener('click', function () {
-    var box = document.getElementById('ql-chat-box'); if (!box) return;
-    box.hidden = !box.hidden;
-    this.setAttribute('aria-expanded', String(!box.hidden));
-  });
   // 30-day booking calendar: business days, Eastern Time slots, mailto booking.
   (function () {
     var slots = ['9:00 AM', '10:00 AM', '11:00 AM', '1:00 PM', '2:00 PM', '3:00 PM', '4:00 PM'];
@@ -437,5 +420,6 @@
     if (added) daysEl.innerHTML = html;
   })();
 </script>
+<script src="/milo-chat.js" defer></script>
 </body>
 </html>
