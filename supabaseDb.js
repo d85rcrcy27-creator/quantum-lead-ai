@@ -279,7 +279,25 @@ export const db = {
       }
       const body = target?.action ? { action: target.action, ...payload } : payload;
       const { data, error } = await supabase.functions.invoke(slug, { body });
-      if (error) throw error;
+      if (error) {
+        // FunctionsHttpError hides status/body; unwrap so the UI can show
+        // the real reason (403 owner gate, 503 missing Stripe secret, ...)
+        // instead of "Edge Function returned a non-2xx status code".
+        const enriched = new Error(error.message || "Backend function failed.");
+        enriched.status = error.context?.status;
+        try {
+          const payload = await error.context?.clone?.().json();
+          if (payload?.error) enriched.code = payload.error;
+          if (payload?.message) enriched.serverMessage = payload.message;
+        } catch { /* body was not JSON */ }
+        throw enriched;
+      }
+      if (data?.error) {
+        const err = new Error(data.message || data.error);
+        err.code = data.error;
+        err.serverMessage = data.message;
+        throw err;
+      }
       return { data };
     },
   },

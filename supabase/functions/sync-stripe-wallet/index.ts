@@ -22,6 +22,9 @@ const json = (body: unknown, status = 200) =>
 // are also allowed. WALLET_OWNER_EMAILS overrides this when set.
 const OWNER_EMAIL_SHA256 = [
   "39a7d8aa34cd163984531abe342fa52ca7d930f37e5786e880e7ed41d49b54fc",
+  // Owner's second login account (same person); without it /vault showed
+  // a misleading "Stripe not connected" when signed in with that account.
+  "183b114a5eabaadba57cd12dbb86910690f8c960da3306abedea06939261b912",
 ];
 
 function admin() {
@@ -141,13 +144,13 @@ Deno.serve(async (req: Request) => {
     if (error || !data.user) return json({ error: "unauthorized" }, 401);
     const { data: profile } = await db.from("profiles").select("role,email").eq("id", data.user.id).maybeSingle();
     const allowed = profile?.role === "admin" || await isWalletOwner(data.user.email ?? profile?.email);
-    if (!allowed) return json({ error: "forbidden" }, 403);
+    if (!allowed) return json({ error: "forbidden", message: "This signed-in account is not the wallet owner, so the Stripe balance is hidden. Sign in with the business owner account and retry." }, 403);
     ownerId = data.user.id;
   }
 
   const stripeKey = Deno.env.get("STRIPE_SECRET_KEY") || Deno.env.get("STRIPE_API_KEY");
   if (!stripeKey) {
-    return json({ error: "stripe_not_configured", missing_secrets: ["STRIPE_SECRET_KEY or STRIPE_API_KEY"] }, 503);
+    return json({ error: "stripe_not_configured", message: "Stripe is not connected on the server yet: STRIPE_SECRET_KEY is missing from Supabase Edge Function secrets.", missing_secrets: ["STRIPE_SECRET_KEY or STRIPE_API_KEY"] }, 503);
   }
 
   const bal = await stripe("/v1/balance", stripeKey);
