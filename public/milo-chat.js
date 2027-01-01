@@ -147,6 +147,16 @@
         CTA_CHIPS, [{ label: 'Open the simulated demo', href: '/demo-review' }]);
       return;
     }
+    if (/(agency|wholesale|white.?label|partner|resell|location)/.test(t)) {
+      bot('Partner pricing: $750 setup + $150/mo per location, under your brand. You bring the clients, we build and maintain the follow-up engine, your margin stays yours. Reply AGREED and we will line up your first location.',
+        CTA_CHIPS, [{ label: 'Partner pricing on the pricing page', href: '/welcome#services' }]);
+      return;
+    }
+    if (/(integrat|crm|calendar|google|stripe|zapier|n8n|software|tools|system|website|form)/.test(t)) {
+      bot('We build inside your world: your website form and email, your calendar for booking slots, your own Stripe for customer payments, and a simple lead record so nothing gets lost. You keep your accounts and your data — we bring the follow-up engine and maintain it. Exact connections get confirmed in writing before work starts, so there are zero surprise plumbing bills.',
+        CTA_CHIPS, PILOT_CTA);
+      return;
+    }
     if (/(price|cost|how much|pricing|fee|charge)/.test(t)) {
       bot('Straight numbers, no mystery meat:\n\n' +
         '• Pilot — $1,500 fixed, $750 reserve deposit, balance after acceptance\n' +
@@ -166,11 +176,6 @@
     if (/(core|plus|monthly|care plan|subscription)/.test(t)) {
       bot('Core is $1,500 + $297/mo and Plus is $2,500 + $497/mo — bigger builds, monthly service keeping everything tuned after your acceptance test passes. Most folks start with the Pilot and upgrade once it is earning.',
         CTA_CHIPS, PILOT_CTA);
-      return;
-    }
-    if (/(agency|wholesale|white.?label|partner|resell|location)/.test(t)) {
-      bot('Partner pricing: $750 setup + $150/mo per location, under your brand. You bring the clients, we build and maintain the follow-up engine, your margin stays yours. Reply AGREED and we will line up your first location.',
-        CTA_CHIPS, [{ label: 'Partner pricing on the pricing page', href: '/welcome#services' }]);
       return;
     }
     if (/(receptionist|phone|call|missed call|text.?back|voice)/.test(t)) {
@@ -203,8 +208,39 @@
         CTA_CHIPS, [{ label: 'Email ' + EMAIL, href: 'mailto:' + EMAIL + '?subject=QUESTION%20-%20Milo%20Muse' }]);
       return;
     }
+    if (/(scope|included|what do i get|what.*build|deliverable|workflow)/.test(t)) {
+      bot('A Pilot is one agreed workflow, end to end. Pick your fighter: lead intake with instant follow-up and booking, Quote Rescue chasing open estimates, or Invoice Rescue reminding on open invoices. Written scope, your acceptance test, balance only after it passes. Additions get quoted in writing with a deposit before extra work — tidy for everyone.',
+        CTA_CHIPS, PILOT_CTA);
+      return;
+    }
+    if (/(deposit|balance|pay|payment terms|refund|acceptance)/.test(t)) {
+      bot('Terms, plain and friendly: the Pilot is $1,500 total. A $750 reserve deposit confirms your order and acceptance of the terms on the pricing page, and the remaining $750 is due only after your acceptance test passes. Monthly service on Core or Plus starts after that test too. You test it yourself before the balance — that is the deal, in writing.',
+        CTA_CHIPS, PILOT_CTA);
+      return;
+    }
+    if (/(guarantee|results|roi|revenue|works|proof|clients)/.test(t)) {
+      bot('Honest answer, zero confetti cannons: we show labeled simulated demos, a written scope, and your own acceptance test before the balance. Judge us on a Pilot — one job, real numbers from your business, reported plainly. That is stronger than any promise I could type at you.',
+        CTA_CHIPS, [{ label: 'See the simulated demo', href: '/demo-review' },
+                    { label: 'Reserve your Pilot — $750 deposit', href: PILOT_LINK }]);
+      return;
+    }
+    if (/(security|privacy|data|safe|access|password)/.test(t)) {
+      bot('Security first is house law here. Your accounts stay yours, customer payments run through your own Stripe, and access needed for the build gets confirmed in writing. This demo chat sets zero tracking cookies — I am charming, not nosy.',
+        CTA_CHIPS, PILOT_CTA);
+      return;
+    }
+    if (/(cancel|contract|locked|commitment)/.test(t)) {
+      bot('Monthly service is month-to-month with 30 days notice, and you keep everything we built. We would rather earn the renewal than lock the door.',
+        CTA_CHIPS, PILOT_CTA);
+      return;
+    }
+    if (/(where|located|remote|online|area)/.test(t)) {
+      bot('We work online with businesses across the US, Eastern Time friendly. Your leads get answered while you are on the tools, on a roof, or asleep — that part travels beautifully.',
+        CTA_CHIPS, PILOT_CTA);
+      return;
+    }
     if (/(support|donate|tip|contribute)/.test(t)) {
-      bot('Kind of you. Support tiers from $25 keep the work growing — voluntary, and separate from ordering a service.',
+      bot('Kind of you. Support tiers run $25, $50, $75, $100, $500, $1,000, or another amount — voluntary, separate from ordering a service, and every bit fuels more builds like this chat.',
         CTA_CHIPS, [{ label: 'Support the work', href: '/welcome#support' }]);
       return;
     }
@@ -219,7 +255,13 @@
         ['Home services', 'Agency', 'Professional services', 'Something else']);
       return;
     }
-    bot('Great question — that one deserves a proper answer from the team rather than my demo brain. Email it over and we reply business hours. Meanwhile, prices and the Pilot are right here whenever you are ready.',
+    state.saves = (state.saves || 0) + 1;
+    var saves = [
+      'You have stumped the demo brain — respect. That one deserves a proper answer from the team, so email it over and we reply business hours. Meanwhile I remain undefeated on prices, pilots, and follow-up.',
+      'Excellent curveball. My demo script bows gracefully and hands this to the team by email — answered business hours, with your question attached. Quick follow-up is literally our product, so expect it.',
+      'That is above my demo pay grade, and I say that with love. Send it by email and a thorough answer comes back business hours. The Pilot, prices, and booking are still right here, behaving themselves.'
+    ];
+    bot(saves[(state.saves - 1) % saves.length],
       CTA_CHIPS,
       [{ label: 'Email your question', href: 'mailto:' + EMAIL + '?subject=QUESTION%20-%20Milo%20Muse&body=' + encodeURIComponent(raw.trim()) },
        { label: 'Reserve your Pilot — $750 deposit', href: PILOT_LINK }]);
