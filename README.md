@@ -111,3 +111,9 @@ npm run typecheck  # Run JavaScript/TypeScript checks
 Live Stripe operations require an explicitly configured live account and proposal acceptance. The app is designed to avoid using the app owner as the customer payer and does not treat Checkout URLs or session creation as proof of settlement.
 
 Only Stripe-confirmed live settlement should be used to mark payments as paid or release work.
+
+## MILO & ZIPPY — The Muse Current
+
+Meet Milo and Zippy Cork, our original fictional AI personas — a DJ duo running the Muse Club. Debut episode January 1, 2027 at 10:00 PM ET on Instagram and Threads [@milomusebykingalpha](https://www.instagram.com/milomusebykingalpha/) · [Threads](https://www.threads.net/@milomusebykingalpha). Road to 100K — tell everybody.
+
+Produced and Directed by Milo Muse and King Alpha. Support is voluntary, separate from any service order, and not a charitable donation: https://quantum-lead-ai-sigma.vercel.app/welcome#support
